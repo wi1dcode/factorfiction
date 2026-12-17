@@ -84,7 +84,7 @@ export default function Lobby() {
       setCreator(room.creator)
       setIntervalSec(room.intervalSec || room.interval_sec || 60)
       localStorage.setItem(`ff_creator_${code}`, room.creator)
-      if (room.status === 'writing' || room.status === 'voting') navigate(`/game/${code}`)
+      if (room.status !== 'waiting') navigate(`/game/${code}`)
     },
     [E.PLAYER_JOINED]: ({ players: ps }) => {
       const prev = new Set(players.map(x => x.nickname))
@@ -93,6 +93,11 @@ export default function Lobby() {
       setPlayers(ps)
     },
     [E.PLAYER_LEFT]:  ({ players: ps }) => setPlayers(ps),
+    [E.HOST_CHANGED]: ({ creator: c }) => {
+      setCreator(c)
+      localStorage.setItem(`ff_creator_${code}`, c)
+      toast(c === nickname ? t('youAreHost') : `${t('newHost')}: ${c}`, 'info')
+    },
     [E.GAME_STARTED]: () => navigate(`/game/${code}`),
     [E.GAME_ERROR]:   ({ message }) => toast(message, 'error'),
   })

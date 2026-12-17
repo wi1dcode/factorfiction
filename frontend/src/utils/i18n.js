@@ -90,6 +90,8 @@ const T = {
     nextRound:    "→ СЛЕДУЮЩИЙ РАУНД",
     finishGame:   "🏁 ЗАВЕРШИТЬ ИГРУ",
     waitCreator2: "СОЗДАТЕЛЬ ПЕРЕКЛЮЧАЕТ…",
+    newHost: "Новый хост",
+    youAreHost: "Теперь ты хост 👑",
 
     gameOver:      "ИГРА ОКОНЧЕНА!",
     bestDetective: "Кто лучший детектив? 🔍",
@@ -193,6 +195,8 @@ const T = {
     nextRound:    "→ NEXT ROUND",
     finishGame:   "🏁 FINISH GAME",
     waitCreator2: "HOST IS SWITCHING…",
+    newHost: "New host",
+    youAreHost: "You are the host now 👑",
 
     gameOver:      "GAME OVER!",
     bestDetective: "Who is the best detective? 🔍",
@@ -296,6 +300,8 @@ const T = {
     nextRound:    "→ MANCHE SUIVANTE",
     finishGame:   "🏁 TERMINER",
     waitCreator2: "L'HÔTE CHANGE…",
+    newHost: "Nouvel hôte",
+    youAreHost: "Tu es maintenant l'hôte 👑",
 
     gameOver:      "FIN DE PARTIE!",
     bestDetective: "Qui est le meilleur détective? 🔍",

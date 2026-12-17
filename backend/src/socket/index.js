@@ -20,6 +20,7 @@ module.exports = function initSocket(io) {
 
     handle('createRoom',    (d) => gameController.createRoom(d, socket, io))
     handle('joinRoom',      (d) => gameController.joinRoom(d, socket, io))
+    handle('leaveRoom',     (d) => gameController.leaveRoom(d, socket, io))
     handle('startGame',     (d) => gameController.startGame(d, socket, io))
     handle('submitStories', (d) => gameController.submitStories(d, socket, io))
     handle('voteStory',     (d) => gameController.voteStory(d, socket, io))
@@ -29,8 +30,8 @@ module.exports = function initSocket(io) {
     handle('syncTimer',     (d) => gameController.syncTimer(d, socket))
 
     // Typing indicator — lightweight, not rate-limited per event (has own debounce on client)
-    socket.on('typing', ({ roomCode, nickname }) => {
-      socket.to(roomCode).emit('playerTyping', { nickname })
+    socket.on('typing', ({ roomCode, nickname } = {}) => {
+      socket.to(String(roomCode ?? '').trim().toUpperCase()).emit('playerTyping', { nickname })
     })
 
     socket.on('disconnect', () => {

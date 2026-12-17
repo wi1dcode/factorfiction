@@ -62,6 +62,7 @@ export const MEDALS = ['🥇','🥈','🥉']
 export const SOCKET_EVENTS = {
   CREATE_ROOM:      'createRoom',
   JOIN_ROOM:        'joinRoom',
+  LEAVE_ROOM:       'leaveRoom',
   START_GAME:       'startGame',
   SUBMIT_STORIES:   'submitStories',
   VOTE_STORY:       'voteStory',
@@ -83,5 +84,6 @@ export const SOCKET_EVENTS = {
   REACTION_RECEIVED:'reactionReceived',
   TIMER_SYNC:       'timerSync',
   PLAYER_TYPING:    'playerTyping',
+  HOST_CHANGED:     'hostChanged',
   GAME_ERROR:       'gameError',
 }

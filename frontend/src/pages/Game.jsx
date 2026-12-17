@@ -9,6 +9,7 @@ import FinishedStage    from './game/FinishedStage'
 import { useLocalStorage } from '../hooks/useLocalStorage'
 import { useSocket } from '../hooks/useSocket'
 import { useToast } from '../components/ui/Toast'
+import { useLang } from '../hooks/useLang'
 import { joinRoom, submitStories, voteStory, nextRound, sendEmoji } from '../services/socket'
 import { AudioProvider } from '../components/ui/AudioContext'
 import { SOCKET_EVENTS as E, C } from '../utils/constants'
@@ -25,6 +26,7 @@ export default function Game() {
   const { code }  = useParams()
   const navigate  = useNavigate()
   const toast     = useToast()
+  const { t }     = useLang()
 
   const [nickname]  = useLocalStorage('ff_nickname', 'Гость')
   const [avatarIdx] = useLocalStorage('ff_avatar', 0)
@@ -33,11 +35,11 @@ export default function Game() {
   const urlParams   = new URLSearchParams(window.location.search)
   const [isSpectator, setIsSpectator] = useState(urlParams.get('spectate') === '1')
 
-  const creator   = localStorage.getItem(`ff_creator_${code}`) || ''
+  const [creator, setCreator] = useState(() => localStorage.getItem(`ff_creator_${code}`) || '')
   const isCreator = nickname === creator && !isSpectator
 
   // ── State ──────────────────────────────────────────────────────────────────
-  const [stage,           setStage]           = useState(STAGES.WRITING)
+  const [stage,           setStage]           = useState(null) // null = loading until the server answers
   const [intervalSec,     setIntervalSec]     = useState(60)
   const [serverTimeLeft,  setServerTimeLeft]  = useState(null)
   const [submitted,       setSubmitted]       = useState(false)
@@ -69,22 +71,31 @@ export default function Game() {
     })
   }, [])
 
-  function rebuildScores(ps) {
-    setScores(ps.map(p => ({ nickname: p.nickname, score: p.score ?? 0 })))
+  // Keep known scores, add newcomers with 0 (never wipe scores mid-game)
+  function mergePlayersIntoScores(ps) {
+    setScores(prev => {
+      const known = new Map(prev.map(s => [s.nickname, s.score]))
+      return ps.map(p => ({ nickname: p.nickname, score: known.get(p.nickname) ?? 0 }))
+    })
   }
 
   // ── Socket events ──────────────────────────────────────────────────────────
   useSocket({
     [E.JOINED_ROOM]: (room) => {
-      if (room.creator)     localStorage.setItem(`ff_creator_${code}`, room.creator)
+      if (room.creator)     { setCreator(room.creator); localStorage.setItem(`ff_creator_${code}`, room.creator) }
       if (room.isSpectator) setIsSpectator(true)
-      if (room.players)     { setPlayers(room.players); rebuildScores(room.players) }
+      if (room.players)     { setPlayers(room.players); mergePlayersIntoScores(room.players) }
 
       const sec = room.intervalSec || room.interval_sec
       if (sec) setIntervalSec(sec)
 
       const rs = room.reconnectState
-      if (!rs) return
+      if (!rs) {
+        // Game has not started yet — the lobby is the right place
+        if (room.status === 'waiting') navigate(`/lobby/${code}`, { replace: true })
+        return
+      }
+      if (rs.scores) setScores(rs.scores)
 
       if (rs.stage === STAGES.WRITING || rs.stage === STAGES.WAITING) {
         setIntervalSec(rs.intervalSec || 60)
@@ -97,8 +108,18 @@ export default function Game() {
         setRoundAuthor(rs.currentRound.author)
         setVotes(rs.votes || [])
         setVoteSec(rs.voteSec || 30)
+        setServerTimeLeft(rs.timeLeft ?? rs.voteSec ?? 30)
         setMyVote(rs.votes?.find(v => v.voter === nickname)?.storyId ?? null)
         setStage(STAGES.VOTING)
+      } else if (rs.stage === STAGES.RESULT && rs.roundResult) {
+        setRoundResult(rs.roundResult)
+        setRoundAuthor(rs.roundResult.author)
+        setStage(STAGES.RESULT)
+      } else if (rs.stage === STAGES.FINISHED) {
+        setResults(rs.results || [])
+        setPerPlayerStats(rs.perPlayerStats ?? {})
+        setScores((rs.results || []).map(x => ({ nickname: x.nickname, score: x.score })))
+        setStage(STAGES.FINISHED)
       }
     },
 
@@ -112,8 +133,14 @@ export default function Game() {
       setStage(STAGES.WRITING)
     },
 
-    [E.PLAYER_JOINED]: ({ players: ps }) => { setPlayers(ps); rebuildScores(ps) },
-    [E.PLAYER_LEFT]:   ({ players: ps }) => { setPlayers(ps); rebuildScores(ps) },
+    [E.PLAYER_JOINED]: ({ players: ps }) => { setPlayers(ps); mergePlayersIntoScores(ps) },
+    [E.PLAYER_LEFT]:   ({ players: ps }) => { setPlayers(ps); mergePlayersIntoScores(ps) },
+
+    [E.HOST_CHANGED]: ({ creator: c }) => {
+      setCreator(c)
+      localStorage.setItem(`ff_creator_${code}`, c)
+      toast(c === nickname ? t('youAreHost') : `${t('newHost')}: ${c}`, 'info')
+    },
 
     [E.PLAYER_SUBMITTED]: (info) => {
       setSubmitInfo(info)
@@ -132,7 +159,7 @@ export default function Game() {
       setMyBonus(null)
       setRoundResult(null)
       setVoteSec(payload.voteSec || 30)
-      setServerTimeLeft(payload.voteSec || 30)
+      setServerTimeLeft(payload.timeLeft ?? payload.voteSec ?? 30)
       setStage(STAGES.VOTING)
     },
 
@@ -153,8 +180,9 @@ export default function Game() {
       // Save round for replay
       setAllRounds(prev => [...prev, payload])
 
-      // Accumulate scores with bonuses
-      setScores(prev => {
+      // Scores are computed on the server; fall back to local accumulation
+      if (payload.scores) setScores(payload.scores)
+      else setScores(prev => {
         const next = prev.map(s => ({ ...s }))
         for (const v of payload.votes) {
           if (v.correct && v.bonus) {

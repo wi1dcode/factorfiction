@@ -18,10 +18,11 @@ const voteService = {
 
   async getForAuthor(roomId, author) {
     const [rows] = await db.query(
-      `SELECT v.voter, v.story_id, s.is_truth
+      `SELECT v.id, v.voter, v.round_author, v.story_id, s.is_truth
        FROM votes v
        JOIN stories s ON v.story_id = s.id
-       WHERE v.room_id = ? AND v.round_author = ?`,
+       WHERE v.room_id = ? AND v.round_author = ?
+       ORDER BY v.id ASC`,
       [roomId, author]
     )
     return rows
@@ -29,10 +30,11 @@ const voteService = {
 
   async getAllWithTruth(roomId) {
     const [rows] = await db.query(
-      `SELECT v.voter, s.is_truth
+      `SELECT v.id, v.voter, v.round_author, v.story_id, s.is_truth
        FROM votes v
        JOIN stories s ON v.story_id = s.id
-       WHERE v.room_id = ?`,
+       WHERE v.room_id = ?
+       ORDER BY v.id ASC`,
       [roomId]
     )
     return rows

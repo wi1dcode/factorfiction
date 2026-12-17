@@ -32,6 +32,10 @@ const roomService = {
     )
   },
 
+  async setCreator(roomId, nickname) {
+    await db.query('UPDATE rooms SET creator = ? WHERE id = ?', [nickname, roomId])
+  },
+
   async setFinished(roomId) {
     await db.query("UPDATE rooms SET status = 'finished' WHERE id = ?", [roomId])
   },

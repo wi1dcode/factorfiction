@@ -75,6 +75,10 @@ const playerService = {
     )
   },
 
+  async remove(roomId, nickname) {
+    await db.query('DELETE FROM room_players WHERE room_id = ? AND nickname = ?', [roomId, nickname])
+  },
+
   async incrementStreak(roomId, nickname) {
     await db.query(
       'UPDATE room_players SET correct_streak = correct_streak + 1 WHERE room_id = ? AND nickname = ?',

@@ -5,7 +5,7 @@ import { useToast } from "../components/ui/Toast"
 import { useLang } from "../hooks/useLang"
 import { useLocalStorage } from "../hooks/useLocalStorage"
 import { useSocket } from "../hooks/useSocket"
-import { createRoom, joinRoom } from "../services/socket"
+import { createRoom, joinRoom, leaveRoom } from "../services/socket"
 import { SOCKET_EVENTS as E, WRITE_TIMES, C, AVATARS } from "../utils/constants"
 
 // ── Avatar orb ────────────────────────────────────────────────────────────────
@@ -329,6 +329,11 @@ export default function Home() {
   const [loading, setLoading] = useState(false)
   const [linkCopied, setLinkCopied] = useState(false)
 
+  // Coming back to the home page means leaving the room we were in
+  useEffect(() => {
+    leaveRoom()
+  }, [])
+
   useSocket({
     [E.ROOM_CREATED]: (r) => {
       setLoading(false)
@@ -337,7 +342,7 @@ export default function Home() {
     [E.JOINED_ROOM]: (r) => {
       setLoading(false)
       navigate(
-        r.status === "writing" || r.status === "voting"
+        r.status !== "waiting"
           ? `/game/${r.code}`
           : `/lobby/${r.code}`,
       )

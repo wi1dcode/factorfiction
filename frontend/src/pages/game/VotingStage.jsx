@@ -126,8 +126,7 @@ export default function VotingStage({
 }) {
   const { t } = useLang()
   const isAuthor = currentRound.author === nickname
-  const canVote  = !isAuthor && !isSpectator
-  const { left, isUrgent } = useTimer(voteSec, serverTimeLeft ?? voteSec, canVote && !myVote, null)
+  const { left, isUrgent } = useTimer(voteSec, serverTimeLeft ?? voteSec, true, null) // server ends the round on time
   const authorAv = AVATARS[currentRound.roundIndex % AVATARS.length]
 
   return (
