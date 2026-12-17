@@ -10,14 +10,15 @@ import { useLocalStorage } from '../hooks/useLocalStorage'
 import { useSocket } from '../hooks/useSocket'
 import { useToast } from '../components/ui/Toast'
 import { joinRoom, submitStories, voteStory, nextRound, sendEmoji } from '../services/socket'
+import { AudioProvider } from '../components/ui/AudioContext'
 import { SOCKET_EVENTS as E, C } from '../utils/constants'
 
 const STAGES = {
-  WRITING: 'writing',
-  WAITING: 'waitingStories',
-  VOTING:  'voting',
-  RESULT:  'roundResult',
-  FINISHED:'finished',
+  WRITING:  'writing',
+  WAITING:  'waitingStories',
+  VOTING:   'voting',
+  RESULT:   'roundResult',
+  FINISHED: 'finished',
 }
 
 export default function Game() {
@@ -28,49 +29,69 @@ export default function Game() {
   const [nickname]  = useLocalStorage('ff_nickname', 'Гость')
   const [avatarIdx] = useLocalStorage('ff_avatar', 0)
 
+  // Spectator mode — set from URL param or reconnect state
+  const urlParams   = new URLSearchParams(window.location.search)
+  const [isSpectator, setIsSpectator] = useState(urlParams.get('spectate') === '1')
+
   const creator   = localStorage.getItem(`ff_creator_${code}`) || ''
-  const isCreator = nickname === creator
+  const isCreator = nickname === creator && !isSpectator
 
-  const [stage,        setStage]        = useState(STAGES.WRITING)
-  const [intervalSec,  setIntervalSec]  = useState(60)
-  const [submitted,    setSubmitted]    = useState(false)
-  const [submitInfo,   setSubmitInfo]   = useState(null)
-  const [currentRound, setCurrentRound] = useState(null)
-  const [myVote,       setMyVote]       = useState(null)
-  const [votes,        setVotes]        = useState([])
-  const [voteSec,      setVoteSec]      = useState(30)
-  const [roundResult,  setRoundResult]  = useState(null)
-  const [results,      setResults]      = useState([])
-  const [emojiFlash,   setEmojiFlash]   = useState(null)
-  const [players,      setPlayers]      = useState([])
-  const [roundAuthor,  setRoundAuthor]  = useState('')
-  // Live scoreboard (nickname → score)
-  const [scores,       setScores]       = useState([])
+  // ── State ──────────────────────────────────────────────────────────────────
+  const [stage,           setStage]           = useState(STAGES.WRITING)
+  const [intervalSec,     setIntervalSec]     = useState(60)
+  const [serverTimeLeft,  setServerTimeLeft]  = useState(null)
+  const [submitted,       setSubmitted]       = useState(false)
+  const [submitInfo,      setSubmitInfo]      = useState(null)
+  const [spectatorStories,setSpectatorStories]= useState(null)
+  const [currentRound,    setCurrentRound]    = useState(null)
+  const [myVote,          setMyVote]          = useState(null)
+  const [votes,           setVotes]           = useState([])
+  const [reactions,       setReactions]       = useState([]) // { voter, storyId, emoji }
+  const [voteSec,         setVoteSec]         = useState(30)
+  const [roundResult,     setRoundResult]     = useState(null)
+  const [results,         setResults]         = useState([])
+  const [perPlayerStats,  setPerPlayerStats]  = useState({})
+  const [emojiFlash,      setEmojiFlash]      = useState(null)
+  const [players,         setPlayers]         = useState([])
+  const [roundAuthor,     setRoundAuthor]     = useState('')
+  const [scores,          setScores]          = useState([])
+  const [myBonus,         setMyBonus]         = useState(null)
+  const [submittedNicks,  setSubmittedNicks]  = useState([]) // for sidebar status
+  const [allRounds,       setAllRounds]       = useState([]) // for replay
 
+  // ── Reconnect ──────────────────────────────────────────────────────────────
   useEffect(() => {
-    joinRoom({ roomCode: code, nickname, avatarIdx })
+    joinRoom({
+      roomCode: code,
+      nickname,
+      avatarIdx,
+      spectator: isSpectator || urlParams.get('spectate') === '1',
+    })
   }, [])
 
-  // Helper: rebuild scores from players + accumulated votes
   function rebuildScores(ps) {
     setScores(ps.map(p => ({ nickname: p.nickname, score: p.score ?? 0 })))
   }
 
+  // ── Socket events ──────────────────────────────────────────────────────────
   useSocket({
     [E.JOINED_ROOM]: (room) => {
-      if (room.creator) localStorage.setItem(`ff_creator_${code}`, room.creator)
-      if (room.intervalSec || room.interval_sec) setIntervalSec(room.intervalSec || room.interval_sec)
-      if (room.players) { setPlayers(room.players); rebuildScores(room.players) }
+      if (room.creator)     localStorage.setItem(`ff_creator_${code}`, room.creator)
+      if (room.isSpectator) setIsSpectator(true)
+      if (room.players)     { setPlayers(room.players); rebuildScores(room.players) }
+
+      const sec = room.intervalSec || room.interval_sec
+      if (sec) setIntervalSec(sec)
 
       const rs = room.reconnectState
       if (!rs) return
 
-      if (rs.stage === STAGES.WRITING) {
+      if (rs.stage === STAGES.WRITING || rs.stage === STAGES.WAITING) {
         setIntervalSec(rs.intervalSec || 60)
-        setStage(STAGES.WRITING)
-      } else if (rs.stage === STAGES.WAITING) {
-        setSubmitted(true)
-        setStage(STAGES.WAITING)
+        setServerTimeLeft(rs.timeLeft ?? null)
+        setSpectatorStories(rs.spectatorStories ?? null)
+        if (rs.stage === STAGES.WAITING) setSubmitted(true)
+        setStage(rs.stage === STAGES.WAITING ? STAGES.WAITING : STAGES.WRITING)
       } else if (rs.stage === STAGES.VOTING && rs.currentRound) {
         setCurrentRound(rs.currentRound)
         setRoundAuthor(rs.currentRound.author)
@@ -83,23 +104,35 @@ export default function Game() {
 
     [E.GAME_STARTED]: ({ intervalSec: sec }) => {
       setIntervalSec(sec || 60)
+      setServerTimeLeft(sec || 60)
       setSubmitted(false)
+      setSpectatorStories(null)
       setScores([])
+      setSubmittedNicks([])
       setStage(STAGES.WRITING)
     },
 
     [E.PLAYER_JOINED]: ({ players: ps }) => { setPlayers(ps); rebuildScores(ps) },
     [E.PLAYER_LEFT]:   ({ players: ps }) => { setPlayers(ps); rebuildScores(ps) },
 
-    [E.PLAYER_SUBMITTED]: (info) => setSubmitInfo(info),
+    [E.PLAYER_SUBMITTED]: (info) => {
+      setSubmitInfo(info)
+      // Track submitted nicknames for sidebar
+      setSubmittedNicks(prev =>
+        prev.includes(info.nickname) ? prev : [...prev, info.nickname]
+      )
+    },
 
     [E.ROUND_STARTED]: (payload) => {
       setCurrentRound(payload)
       setRoundAuthor(payload.author)
       setVotes([])
+      setReactions([])
       setMyVote(null)
+      setMyBonus(null)
       setRoundResult(null)
       setVoteSec(payload.voteSec || 30)
+      setServerTimeLeft(payload.voteSec || 30)
       setStage(STAGES.VOTING)
     },
 
@@ -107,22 +140,42 @@ export default function Game() {
       setVotes(prev => prev.find(v => v.voter === voter) ? prev : [...prev, { voter, storyId }])
     },
 
-    [E.ROUND_FINISHED]: (payload) => {
-      setRoundResult(payload)
-      setStage(STAGES.RESULT)
-      // Update scores from votes: +1 per correct vote
-      setScores(prev => {
-        const next = prev.map(s => ({ ...s }))
-        payload.votes.filter(v => v.correct).forEach(v => {
-          const entry = next.find(s => s.nickname === v.voter)
-          if (entry) entry.score += 1
-        })
-        return next
+    [E.REACTION_RECEIVED]: ({ nickname: voter, storyId, emoji }) => {
+      setReactions(prev => {
+        const filtered = prev.filter(r => !(r.voter === voter && r.storyId === storyId))
+        return [...filtered, { voter, storyId, emoji }]
       })
     },
 
-    [E.GAME_ENDED]: ({ results: r }) => {
+    [E.ROUND_FINISHED]: (payload) => {
+      setRoundResult(payload)
+      setStage(STAGES.RESULT)
+      // Save round for replay
+      setAllRounds(prev => [...prev, payload])
+
+      // Accumulate scores with bonuses
+      setScores(prev => {
+        const next = prev.map(s => ({ ...s }))
+        for (const v of payload.votes) {
+          if (v.correct && v.bonus) {
+            const entry = next.find(s => s.nickname === v.voter)
+            if (entry) entry.score += v.bonus.points
+          } else if (v.correct) {
+            const entry = next.find(s => s.nickname === v.voter)
+            if (entry) entry.score += 1
+          }
+        }
+        return next
+      })
+
+      // Show bonus to this player
+      const myVoteResult = payload.votes.find(v => v.voter === nickname)
+      if (myVoteResult?.bonus) setMyBonus(myVoteResult.bonus)
+    },
+
+    [E.GAME_ENDED]: ({ results: r, perPlayerStats: stats }) => {
       setResults(r)
+      setPerPlayerStats(stats ?? {})
       setScores(r.map(x => ({ nickname: x.nickname, score: x.score })))
       setStage(STAGES.FINISHED)
     },
@@ -135,21 +188,28 @@ export default function Game() {
     [E.GAME_ERROR]: ({ message }) => toast(message, 'error'),
   })
 
+  // ── Handlers ──────────────────────────────────────────────────────────────
   function handleSubmit(truthText, lieText) {
-    submitStories({ roomCode: code, nickname, stories: [{ text: truthText, truth: true }, { text: lieText, truth: false }] })
+    submitStories({ roomCode: code, nickname, stories: [
+      { text: truthText, truth: true },
+      { text: lieText,   truth: false },
+    ]})
     setSubmitted(true)
+    setSubmittedNicks(prev => prev.includes(nickname) ? prev : [...prev, nickname])
     setStage(STAGES.WAITING)
   }
 
   function handleVote(storyId) {
-    if (myVote) return
+    if (myVote || isSpectator) return
     setMyVote(storyId)
     voteStory({ roomCode: code, nickname, storyId })
   }
 
   const showEmoji = [STAGES.VOTING, STAGES.RESULT].includes(stage)
 
+  // ── Render ────────────────────────────────────────────────────────────────
   return (
+    <AudioProvider>
     <GameLayout
       showHome
       players={players}
@@ -157,25 +217,35 @@ export default function Game() {
       stage={stage}
       roundAuthor={roundAuthor}
       scores={scores}
+      submittedNicknames={submittedNicks}
     >
       {(stage === STAGES.WRITING || stage === STAGES.WAITING) && (
         <WritingStage
+          roomCode={code}
           nickname={nickname}
           intervalSec={intervalSec}
+          serverTimeLeft={serverTimeLeft}
           submitted={submitted}
           submitInfo={submitInfo}
           onSubmit={handleSubmit}
+          isSpectator={isSpectator}
+          spectatorStories={spectatorStories}
         />
       )}
 
       {stage === STAGES.VOTING && currentRound && (
         <VotingStage
+          roomCode={code}
           nickname={nickname}
           currentRound={currentRound}
           votes={votes}
+          reactions={reactions}
           myVote={myVote}
+          myBonus={myBonus}
           voteSec={voteSec}
+          serverTimeLeft={serverTimeLeft}
           onVote={handleVote}
+          isSpectator={isSpectator}
         />
       )}
 
@@ -185,6 +255,7 @@ export default function Game() {
           isCreator={isCreator}
           onNext={() => nextRound({ roomCode: code, nickname })}
           scores={scores}
+          isSpectator={isSpectator}
         />
       )}
 
@@ -193,10 +264,12 @@ export default function Game() {
           results={results}
           nickname={nickname}
           onHome={() => navigate('/')}
+          perPlayerStats={perPlayerStats}
+          allRounds={allRounds}
         />
       )}
 
-      {/* Loading fallback */}
+      {/* Loading */}
       {![STAGES.WRITING, STAGES.WAITING, STAGES.VOTING, STAGES.RESULT, STAGES.FINISHED].includes(stage) && (
         <div className="flex flex-col items-center gap-4">
           <div className="w-14 h-14 rounded-full border-[3px] border-t-transparent animate-spin"
@@ -212,5 +285,6 @@ export default function Game() {
         />
       )}
     </GameLayout>
+    </AudioProvider>
   )
 }

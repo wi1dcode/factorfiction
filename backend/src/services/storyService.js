@@ -9,12 +9,28 @@ const storyService = {
     return rows
   },
 
+  async getAllForRoom(roomId) {
+    const [rows] = await db.query(
+      'SELECT * FROM stories WHERE room_id = ? ORDER BY submitted_at',
+      [roomId]
+    )
+    return rows
+  },
+
   async countSubmitted(roomId) {
     const [rows] = await db.query(
       'SELECT COUNT(DISTINCT author) AS cnt FROM stories WHERE room_id = ?',
       [roomId]
     )
     return rows[0].cnt
+  },
+
+  async getSubmittedNicknames(roomId) {
+    const [rows] = await db.query(
+      'SELECT DISTINCT author FROM stories WHERE room_id = ?',
+      [roomId]
+    )
+    return rows.map(r => r.author)
   },
 
   async hasSubmitted(roomId, author) {

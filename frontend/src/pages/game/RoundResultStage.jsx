@@ -1,17 +1,24 @@
+// RoundResultStage — drum roll before reveal + flip cards + audio
 import React, { useState, useEffect } from 'react'
 import RoundBadge from '../../components/game/RoundBadge'
 import { useLang } from '../../hooks/useLang'
+import { useAudio } from '../../components/ui/AudioContext'
 import { C } from '../../utils/constants'
 
-function ResultCard({ story, idx, votes, delay }) {
+function ResultCard({ story, idx, votes, delay, onReveal }) {
   const [flipped, setFlipped] = useState(false)
+  const audio = useAudio()
+
   useEffect(() => {
-    const h = setTimeout(() => setFlipped(true), delay)
+    const h = setTimeout(() => {
+      setFlipped(true)
+      audio.reveal()
+      onReveal?.(story.truth)
+    }, delay)
     return () => clearTimeout(h)
   }, [delay])
 
   const color = story.truth ? C.greenL : C.red
-  const colorDk = story.truth ? C.green : '#b91c1c'
 
   return (
     <div style={{ perspective: 1200 }}>
@@ -19,9 +26,7 @@ function ResultCard({ story, idx, votes, delay }) {
         style={{ transformStyle: 'preserve-3d', transform: flipped ? 'rotateY(0deg)' : 'rotateY(-90deg)' }}>
         <div className="w-full p-4 rounded-2xl flex flex-col gap-3"
           style={{
-            background: story.truth
-              ? 'rgba(52,211,153,0.1)'
-              : 'rgba(239,68,68,0.1)',
+            background: story.truth ? 'rgba(52,211,153,0.1)' : 'rgba(239,68,68,0.1)',
             boxShadow: `0 0 0 1px ${color}33, 0 0 24px ${color}22`,
           }}>
           <div className="flex items-center justify-between flex-wrap gap-2">
@@ -34,7 +39,7 @@ function ResultCard({ story, idx, votes, delay }) {
                 <span key={v.voter} className="pill text-xs animate-scale-in"
                   style={v.correct
                     ? { background: `${C.green}18`, color: C.greenL, boxShadow: `0 0 0 1px ${C.green}33` }
-                    : { background: `${C.red}18`,   color: C.red,    boxShadow: `0 0 0 1px ${C.red}33` }}>
+                    : { background: `${C.red}18`,   color: C.red,    boxShadow: `0 0 0 1px ${C.red}33`  }}>
                   {v.voter} {v.correct ? '✅' : '❌'}
                 </span>
               ))}
@@ -49,9 +54,26 @@ function ResultCard({ story, idx, votes, delay }) {
   )
 }
 
-export default function RoundResultStage({ roundResult, isCreator, onNext }) {
-  const { t } = useLang()
-  const isLast = roundResult.roundIndex + 1 >= roundResult.totalRounds
+export default function RoundResultStage({ roundResult, isCreator, onNext, isSpectator }) {
+  const { t }     = useLang()
+  const audio     = useAudio()
+  const isLast    = roundResult.roundIndex + 1 >= roundResult.totalRounds
+  const [drumDone, setDrumDone] = useState(false)
+  const [revealed, setRevealed] = useState(0)
+
+  // Drum roll plays first, then cards reveal
+  useEffect(() => {
+    audio.drumroll(() => setDrumDone(true))
+  }, [])
+
+  function handleReveal(isTruth) {
+    setRevealed(r => r + 1)
+    // Play sound after small delay to match animation
+    setTimeout(() => {
+      if (isTruth) audio.correct()
+      else         audio.wrong()
+    }, 300)
+  }
 
   return (
     <div className="w-full max-w-lg flex flex-col gap-6 animate-slide-up">
@@ -60,29 +82,48 @@ export default function RoundResultStage({ roundResult, isCreator, onNext }) {
       </div>
 
       <div className="text-center">
-        <div className="text-5xl mb-2 animate-scale-in">📋</div>
-        <h2 className="font-display font-black text-2xl text-shadow">{t('roundResult')}</h2>
-        <p className="font-body text-sm mt-1" style={{ color: C.muted }}>
-          {t('storiesOf2')} <span className="font-black" style={{ color: C.yellowL }}>{roundResult.author}</span>
-        </p>
+        {!drumDone ? (
+          <>
+            <div className="text-5xl mb-3 animate-pulse-soft">🥁</div>
+            <h2 className="font-display font-black text-2xl text-shadow animate-pulse-soft"
+              style={{ color: C.yellowL }}>
+              БАРАБАННАЯ ДРОБЬ…
+            </h2>
+          </>
+        ) : (
+          <>
+            <div className="text-5xl mb-2 animate-bounce-in">📋</div>
+            <h2 className="font-display font-black text-2xl text-shadow">{t('roundResult')}</h2>
+            <p className="font-body text-sm mt-1" style={{ color: C.muted }}>
+              {t('storiesOf2')} <span className="font-black" style={{ color: C.yellowL }}>{roundResult.author}</span>
+            </p>
+          </>
+        )}
       </div>
 
-      <div className="flex flex-col gap-3">
-        {roundResult.stories.map((s, i) => (
-          <ResultCard key={s.id} story={s} idx={i} votes={roundResult.votes} delay={i * 350} />
-        ))}
-      </div>
-
-      {isCreator ? (
-        <button onClick={onNext}
-          className={isLast ? 'btn-yellow w-full py-4 text-xl rounded-2xl' : 'btn-purple w-full py-4 text-xl rounded-2xl'}>
-          {isLast ? t('finishGame') : t('nextRound')}
-        </button>
-      ) : (
-        <div className="flex items-center justify-center gap-3 py-2">
-          <span className="text-2xl animate-spin-slow">⏳</span>
-          <span className="font-display font-black text-sm" style={{ color: C.muted }}>{t('waitCreator2')}</span>
+      {/* Cards — only render after drumroll */}
+      {drumDone && (
+        <div className="flex flex-col gap-3">
+          {roundResult.stories.map((s, i) => (
+            <ResultCard key={s.id} story={s} idx={i} votes={roundResult.votes}
+              delay={i * 400} onReveal={handleReveal} />
+          ))}
         </div>
+      )}
+
+      {/* Action — only after all cards revealed */}
+      {drumDone && revealed >= roundResult.stories.length && (
+        isCreator ? (
+          <button onClick={onNext}
+            className={`${isLast ? 'btn-yellow' : 'btn-purple'} w-full py-4 text-xl rounded-2xl animate-bounce-in`}>
+            {isLast ? t('finishGame') : t('nextRound')}
+          </button>
+        ) : (
+          <div className="flex items-center justify-center gap-3 py-2 animate-fade-in">
+            <span className="text-2xl animate-spin-slow">⏳</span>
+            <span className="font-display font-black text-sm" style={{ color: C.muted }}>{t('waitCreator2')}</span>
+          </div>
+        )
       )}
     </div>
   )

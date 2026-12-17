@@ -1,3 +1,6 @@
+-- FactorFiction — полная актуальная схема
+-- Для свежей установки: mysql -u root -p < schema.sql
+
 CREATE DATABASE IF NOT EXISTS factorfiction CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE factorfiction;
 
@@ -9,18 +12,21 @@ CREATE TABLE IF NOT EXISTS rooms (
   interval_sec        INT UNSIGNED NOT NULL DEFAULT 60,
   vote_sec            INT UNSIGNED NOT NULL DEFAULT 30,
   current_round_index INT UNSIGNED NOT NULL DEFAULT 0,
-  created_at          DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  updated_at          DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  writing_started_at  DATETIME     NULL,
+  created_at          DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at          DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
 CREATE TABLE IF NOT EXISTS room_players (
-  id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  room_id    INT UNSIGNED NOT NULL,
-  nickname   VARCHAR(64)  NOT NULL,
-  avatar_idx TINYINT UNSIGNED NOT NULL DEFAULT 0,
-  socket_id  VARCHAR(128),
-  status     ENUM('connected','disconnected') NOT NULL DEFAULT 'connected',
-  joined_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  id             INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  room_id        INT UNSIGNED NOT NULL,
+  nickname       VARCHAR(64)  NOT NULL,
+  avatar_idx     TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  socket_id      VARCHAR(128),
+  role           ENUM('player','spectator') NOT NULL DEFAULT 'player',
+  status         ENUM('connected','disconnected') NOT NULL DEFAULT 'connected',
+  correct_streak TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  joined_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   UNIQUE KEY uq_room_nick (room_id, nickname),
   FOREIGN KEY (room_id) REFERENCES rooms(id) ON DELETE CASCADE
 );
@@ -52,6 +58,18 @@ CREATE TABLE IF NOT EXISTS votes (
   story_id     INT UNSIGNED NOT NULL,
   voted_at     DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
   UNIQUE KEY uq_vote (room_id, round_author, voter),
+  FOREIGN KEY (room_id)  REFERENCES rooms(id)   ON DELETE CASCADE,
+  FOREIGN KEY (story_id) REFERENCES stories(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS story_reactions (
+  id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  room_id    INT UNSIGNED NOT NULL,
+  story_id   INT UNSIGNED NOT NULL,
+  voter      VARCHAR(64)  NOT NULL,
+  emoji      VARCHAR(8)   NOT NULL,
+  created_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_reaction (room_id, story_id, voter),
   FOREIGN KEY (room_id)  REFERENCES rooms(id)   ON DELETE CASCADE,
   FOREIGN KEY (story_id) REFERENCES stories(id) ON DELETE CASCADE
 );

@@ -20,7 +20,7 @@ const roomService = {
 
   async setWriting(roomId) {
     await db.query(
-      "UPDATE rooms SET status = 'writing', current_round_index = 0 WHERE id = ?",
+      "UPDATE rooms SET status = 'writing', current_round_index = 0, writing_started_at = NOW() WHERE id = ?",
       [roomId]
     )
   },
@@ -48,10 +48,21 @@ const roomService = {
   },
 
   async clearGameData(roomId) {
-    await db.query('DELETE FROM stories WHERE room_id = ?',     [roomId])
-    await db.query('DELETE FROM votes WHERE room_id = ?',       [roomId])
-    await db.query('DELETE FROM results WHERE room_id = ?',     [roomId])
+    await db.query('DELETE FROM stories     WHERE room_id = ?', [roomId])
+    await db.query('DELETE FROM votes       WHERE room_id = ?', [roomId])
+    await db.query('DELETE FROM results     WHERE room_id = ?', [roomId])
     await db.query('DELETE FROM round_order WHERE room_id = ?', [roomId])
+    // Reset streaks
+    await db.query('UPDATE room_players SET correct_streak = 0 WHERE room_id = ?', [roomId])
+  },
+
+  // Returns seconds elapsed since writing started (for timer sync)
+  async getWritingElapsed(roomId) {
+    const [rows] = await db.query(
+      'SELECT TIMESTAMPDIFF(SECOND, writing_started_at, NOW()) AS elapsed FROM rooms WHERE id = ?',
+      [roomId]
+    )
+    return rows[0]?.elapsed ?? 0
   },
 }
 

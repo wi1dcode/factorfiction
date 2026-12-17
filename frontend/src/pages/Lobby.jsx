@@ -189,14 +189,22 @@ export default function Lobby() {
             </button>
           </div>
         ) : (
-          <div className="flex items-center gap-4 justify-center">
-            <span className="text-3xl animate-spin-slow">⏳</span>
-            <div>
-              <div className="font-display font-black text-sm">{t('waitCreator')}</div>
-              <div className="font-body text-sm mt-0.5" style={{ color: C.muted }}>
-                {t('creator')}: <span style={{ color: C.yellowL }}>{creator}</span>
+          <div className="flex flex-col items-center gap-3">
+            <div className="flex items-center gap-4">
+              <span className="text-3xl animate-spin-slow">⏳</span>
+              <div>
+                <div className="font-display font-black text-sm">{t('waitCreator')}</div>
+                <div className="font-body text-sm mt-0.5" style={{ color: C.muted }}>
+                  {t('creatorLabel')}: <span style={{ color: C.yellowL }}>{creator}</span>
+                </div>
               </div>
             </div>
+            {/* Spectate button — join as viewer during active game */}
+            <button
+              onClick={() => navigate(`/game/${code}?spectate=1`)}
+              className="btn-ghost w-full py-2.5 text-sm rounded-xl gap-2">
+              👁️ Наблюдать за игрой
+            </button>
           </div>
         )}
       </div>

@@ -132,15 +132,8 @@ function HowToSwiper({ t }) {
       dk: "htp2d",
     },
     {
-      icon: "⚡",
-      num: "03",
-      grad: `linear-gradient(135deg,${C.yellowL},${C.orange})`,
-      tk: "htp3t",
-      dk: "htp3d",
-    },
-    {
       icon: "🏆",
-      num: "04",
+      num: "03",
       grad: `linear-gradient(135deg,${C.greenL},${C.cyan})`,
       tk: "htp4t",
       dk: "htp4d",

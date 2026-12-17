@@ -49,34 +49,39 @@ export const AVATARS = [
 
 export const EMOJIS = ['😂','😱','🤔','👍','🔥','😡','🎉','💀','👀','🤯','❤️','💯']
 
-// Labels are now i18n keys: min1, min2, min3, min5
+// Labels are now i18n keys
 export const WRITE_TIMES = [
-  { sec: 60,  key: 'min1' },
-  { sec: 120, key: 'min2' },
-  { sec: 180, key: 'min3' },
-  { sec: 300, key: 'min5' },
+  { sec: 30,  key: 'sec30' },
+  { sec: 60,  key: 'min1'  },
+  { sec: 120, key: 'min2'  },
+  { sec: 180, key: 'min3'  },
 ]
 
 export const MEDALS = ['🥇','🥈','🥉']
 
 export const SOCKET_EVENTS = {
-  CREATE_ROOM:    'createRoom',
-  JOIN_ROOM:      'joinRoom',
-  START_GAME:     'startGame',
-  SUBMIT_STORIES: 'submitStories',
-  VOTE_STORY:     'voteStory',
-  NEXT_ROUND:     'nextRound',
-  SEND_EMOJI:     'sendEmoji',
-  ROOM_CREATED:   'roomCreated',
-  JOINED_ROOM:    'joinedRoom',
-  PLAYER_JOINED:  'playerJoined',
-  PLAYER_LEFT:    'playerDisconnected',
-  GAME_STARTED:   'gameStarted',
-  PLAYER_SUBMITTED:'playerSubmittedStory',
-  ROUND_STARTED:  'roundStarted',
-  VOTE_RECEIVED:  'voteReceived',
-  ROUND_FINISHED: 'roundFinished',
-  GAME_ENDED:     'gameEnded',
-  EMOJI_RECEIVED: 'emojiReceived',
-  GAME_ERROR:     'gameError',
+  CREATE_ROOM:      'createRoom',
+  JOIN_ROOM:        'joinRoom',
+  START_GAME:       'startGame',
+  SUBMIT_STORIES:   'submitStories',
+  VOTE_STORY:       'voteStory',
+  NEXT_ROUND:       'nextRound',
+  SEND_EMOJI:       'sendEmoji',
+  SEND_REACTION:    'sendReaction',
+  SYNC_TIMER:       'syncTimer',
+  ROOM_CREATED:     'roomCreated',
+  JOINED_ROOM:      'joinedRoom',
+  PLAYER_JOINED:    'playerJoined',
+  PLAYER_LEFT:      'playerDisconnected',
+  GAME_STARTED:     'gameStarted',
+  PLAYER_SUBMITTED: 'playerSubmittedStory',
+  ROUND_STARTED:    'roundStarted',
+  VOTE_RECEIVED:    'voteReceived',
+  ROUND_FINISHED:   'roundFinished',
+  GAME_ENDED:       'gameEnded',
+  EMOJI_RECEIVED:   'emojiReceived',
+  REACTION_RECEIVED:'reactionReceived',
+  TIMER_SYNC:       'timerSync',
+  PLAYER_TYPING:    'playerTyping',
+  GAME_ERROR:       'gameError',
 }

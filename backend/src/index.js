@@ -1,8 +1,9 @@
 require('dotenv').config()
-const server = require('./app')
-const db     = require('./db/pool')
-const config = require('./config')
-const logger = require('./utils/logger')
+const server  = require('./app')
+const db      = require('./db/pool')
+const config  = require('./config')
+const logger  = require('./utils/logger')
+const { startCleanupCron } = require('./utils/cleanup')
 
 async function start() {
   try {
@@ -12,6 +13,9 @@ async function start() {
     server.listen(config.port, () => {
       logger.ok(`Server running on port ${config.port} [${config.nodeEnv}]`)
     })
+
+    // Start room cleanup cron (every 30 min)
+    startCleanupCron()
   } catch (err) {
     logger.error('Failed to start server:', err.message)
     process.exit(1)
