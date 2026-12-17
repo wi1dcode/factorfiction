@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Детективное досье: главный экран и допрос</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,900;1,700&family=IBM+Plex+Mono:wght@400;500;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#e9dcc0}a:hover{color:#fff}
+.ff4 button,.ff4 input{font-family:inherit}
+.ff4 button{cursor:pointer}
+</style>
+</helmet>
+<div class="ff4" style="width: 1280px; height: 800px; box-sizing: border-box; padding: 26px 44px 20px; position: relative; overflow: hidden; font-family: 'IBM Plex Mono', ui-monospace, monospace; color: #2b2118; background: radial-gradient(ellipse 70% 60% at 50% 40%, #3a3f4d 0%, #1c1f27 100%); display: flex; flex-direction: column; gap: 18px">
+
+  <div style="display: flex; align-items: center; justify-content: space-between; color: #e9dcc0">
+    <button aria-label="Язык: русский" style="display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 16px; border: 2px solid #8a7a5c; background: transparent; color: #e9dcc0; font-weight: 700; font-size: 15px; letter-spacing: 0.1em">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+      RU
+    </button>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+      <span style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 50px; line-height: 1; letter-spacing: 0.01em">Factor <span style="font-style: italic; font-weight: 700; color: #e0503f">Fiction</span></span>
+      <span style="font-size: 13px; letter-spacing: 0.42em; color: #b8a98a">ДЕЛО: ПРАВДА ИЛИ ЛОЖЬ</span>
+    </div>
+    <button aria-label="Звук включён" style="width: 46px; height: 46px; border: 2px solid #8a7a5c; background: transparent; color: #e9dcc0; display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+    </button>
+  </div>
+
+  <div style="flex: 1; display: flex; gap: 34px; min-height: 0">
+
+    <div style="flex: 1.2; display: flex; flex-direction: column; transform: rotate(-0.8deg)">
+      <div style="display: flex">
+        <div style="padding: 10px 26px 8px; background: #d4ae6e; border-radius: 10px 10px 0 0; font-family: Oswald, sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0.14em">НОВОЕ ДЕЛО</div>
+        <div style="padding: 10px 26px 8px; background: #b48f55; border-radius: 10px 10px 0 0; margin-left: 6px; font-family: Oswald, sans-serif; font-weight: 600; font-size: 16px; letter-spacing: 0.14em; color: #4a3820">ПРИСОЕДИНИТЬСЯ</div>
+      </div>
+      <div style="flex: 1; background: #d4ae6e; border-radius: 0 12px 12px 12px; padding: 18px; box-sizing: border-box; box-shadow: 0 18px 40px rgba(0,0,0,0.45); display: flex">
+        <div style="flex: 1; position: relative; background: #f4ecd8; padding: 26px 30px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; background-image: repeating-linear-gradient(transparent 0 31px, rgba(90,70,40,0.12) 31px 32px)">
+          <svg aria-hidden="true" width="34" height="80" viewBox="0 0 34 80" style="position: absolute; top: -26px; left: 40px"><path d="M10 70V16a7 7 0 0 1 14 0v48a4 4 0 0 1-8 0V22" fill="none" stroke="#9aa0aa" stroke-width="4" stroke-linecap="round"/></svg>
+          <div style="display: flex; justify-content: space-between; align-items: baseline">
+            <span style="font-family: Oswald, sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 0.1em">ДЕЛО № 4Q7K</span>
+            <span style="font-size: 13px; color: #6b5a3e">СТРОГО СЕКРЕТНО</span>
+          </div>
+          <div style="display: flex; gap: 28px; align-items: center">
+            <div style="position: relative; flex-shrink: 0; background: #fff; padding: 10px 10px 30px; box-shadow: 0 6px 14px rgba(0,0,0,0.25); transform: rotate(-3deg)">
+              <svg width="140" height="140" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#cfd8dc"/><path d="M14 100c4-24 18-34 36-34s32 10 36 34z" fill="#37474f"/><circle cx="50" cy="44" r="22" fill="#f2c9a0"/><path d="M22 34h56l-8-16H30z" fill="#4e342e"/><rect x="18" y="32" width="64" height="6" rx="3" fill="#3e2723"/><circle cx="42" cy="46" r="3" fill="#2b2118"/><circle cx="58" cy="46" r="3" fill="#2b2118"/><path d="M42 56q8 5 16 0" fill="none" stroke="#2b2118" stroke-width="2.5" stroke-linecap="round"/></svg>
+              <span style="position: absolute; bottom: 7px; left: 0; right: 0; text-align: center; font-size: 12px; color: #6b5a3e">подозреваемый #1</span>
+              <button aria-label="Сменить фото" style="position: absolute; right: -16px; top: -14px; width: 44px; height: 44px; border-radius: 50%; border: none; background: #e0503f; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 6px rgba(0,0,0,0.35)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>
+              </button>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 10px">
+              <label for="nick4" style="font-size: 14px; font-weight: 700; letter-spacing: 0.16em">ПСЕВДОНИМ АГЕНТА</label>
+              <input id="nick4" value="Детектив Лёша" style="height: 52px; border: none; border-bottom: 2px solid #2b2118; background: rgba(255,255,255,0.5); color: #2b2118; font-size: 22px; font-weight: 500; padding: 0 12px; outline: none">
+              <span style="font-size: 13px; color: #6b5a3e; line-height: 1.5">Остальные агенты увидят это имя в протоколе допроса.</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.16em">СРОК НА ПОКАЗАНИЯ</span>
+            <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+              <button style="height: 44px; border: 2px solid #2b2118; background: transparent; color: #2b2118; font-weight: 700; font-size: 15px">30 сек</button>
+              <button style="height: 44px; border: 2px solid #2b2118; background: #2b2118; color: #f4ecd8; font-weight: 700; font-size: 15px">1 мин</button>
+              <button style="height: 44px; border: 2px solid #2b2118; background: transparent; color: #2b2118; font-weight: 700; font-size: 15px">2 мин</button>
+              <button style="height: 44px; border: 2px solid #2b2118; background: transparent; color: #2b2118; font-weight: 700; font-size: 15px">3 мин</button>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-top: auto">
+            <span style="font-family: Oswald, sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.12em; color: #c23b2c; border: 3px solid #c23b2c; padding: 2px 12px; transform: rotate(-6deg); opacity: 0.85">ОТКРЫТО</span>
+            <button style="display: flex; align-items: center; gap: 12px; height: 58px; padding: 0 30px; border: none; background: #2b2118; color: #f4ecd8; font-family: Oswald, sans-serif; font-weight: 700; font-size: 21px; letter-spacing: 0.12em; box-shadow: 0 5px 0 #000">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg>
+              ОТКРЫТЬ ДЕЛО
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="flex: 1; background: #f4ecd8; padding: 24px 26px; box-sizing: border-box; display: flex; flex-direction: column; gap: 13px; box-shadow: 0 18px 40px rgba(0,0,0,0.45); transform: rotate(1deg); margin-top: 26px">
+      <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 2px solid #2b2118; padding-bottom: 8px">
+        <span style="font-family: Oswald, sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 0.1em">ДОПРОС · 2 / 5</span>
+        <span style="font-size: 15px; font-weight: 700">00:18</span>
+      </div>
+      <div style="height: 8px; background: rgba(43,33,24,0.15)"><div style="width: 60%; height: 100%; background: #2b2118"></div></div>
+      <div style="display: flex; align-items: center; gap: 14px">
+        <svg width="54" height="54" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#cfd8dc"/><path d="M14 100c4-24 18-34 36-34s32 10 36 34z" fill="#7b5e57"/><circle cx="50" cy="46" r="22" fill="#f6d3b3"/><path d="M28 44c0-18 10-26 22-26s22 8 22 26c-6-8-14-12-22-12s-16 4-22 12z" fill="#5d4037"/></svg>
+        <div style="display: flex; flex-direction: column">
+          <span style="font-size: 13px; color: #6b5a3e; letter-spacing: 0.1em">ПОКАЗАНИЯ ДАЁТ</span>
+          <span style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 24px">Маша</span>
+        </div>
+      </div>
+      <span style="font-size: 15px; line-height: 1.5">Одна улика правдива, другая сфабрикована. Какая правда?</span>
+      <sc-for list="{{stories}}" as="s" hint-placeholder-count="2">
+        <button onClick="{{s.pick}}" style="{{s.style}}">
+          <span style="font-family: Oswald, sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.14em; color: #6b5a3e">{{s.letter}}</span>
+          <span style="font-size: 16px; line-height: 1.45; text-align: left">{{s.text}}</span>
+          <sc-if value="{{s.on}}" hint-placeholder-val="{{ false }}">
+            <span style="position: absolute; right: 14px; top: 10px; font-family: Oswald, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.1em; color: #c23b2c; border: 3px solid #c23b2c; padding: 0 10px; transform: rotate(8deg)">ПРАВДА?</span>
+          </sc-if>
+        </button>
+      </sc-for>
+      <div style="display: flex; align-items: center; gap: 10px; margin-top: auto; font-size: 13px; letter-spacing: 0.1em; color: #6b5a3e">
+        <span>ГОЛОСУЮТ АГЕНТЫ:</span>
+        <span style="font-weight: 700; color: #2b2118">ОЛЯ · ДИМА · КОСТЯ</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; justify-content: center; gap: 30px; font-size: 12px; letter-spacing: 0.16em">
+    <a href="#">КАК ИГРАТЬ</a><a href="#">ПРАВИЛА</a><a href="#">КОНТАКТЫ</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { picked: 'a' }; }
+  renderVals() {
+    const base = 'position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; padding: 12px 16px; color: #2b2118; background: #fffaf0; box-shadow: 0 3px 8px rgba(0,0,0,0.12); ';
+    const list = [
+      { id: 'a', letter: 'УЛИКА А', text: 'Я однажды выиграла конкурс по поеданию пельменей' },
+      { id: 'b', letter: 'УЛИКА Б', text: 'Я ни разу в жизни не была на море' },
+    ];
+    return {
+      stories: list.map((s) => {
+        const on = this.state.picked === s.id;
+        return {
+          ...s,
+          on,
+          pick: () => this.setState({ picked: s.id }),
+          style: base + (on ? 'border: 2px solid #c23b2c; padding-right: 130px' : 'border: 2px solid rgba(43,33,24,0.25)'),
+        };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>

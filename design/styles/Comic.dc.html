@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Комикс поп-арт: главный экран и голосование</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Seymour+One&family=Neucha&family=Rubik:ital,wght@0,600;0,800;1,800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#111}a:hover{color:#e8202a}
+.ff15 button,.ff15 input{font-family:inherit}
+.ff15 button{cursor:pointer}
+</style>
+</helmet>
+<div class="ff15" style="width: 1280px; height: 800px; box-sizing: border-box; padding: 18px; position: relative; overflow: hidden; font-family: Rubik, sans-serif; color: #111; background: #111; display: grid; grid-template-columns: 1fr 1.12fr; grid-template-rows: 150px 1fr 34px; gap: 14px">
+
+  <div style="grid-column: 1 / 3; position: relative; overflow: hidden; border: 4px solid #111; background-color: #ffd60a; background-image: radial-gradient(#f29e00 30%, transparent 32%); background-size: 12px 12px; display: flex; align-items: center; padding: 0 28px; gap: 24px">
+    <svg aria-hidden="true" width="560" height="300" viewBox="0 0 560 300" style="position: absolute; left: 340px; top: -75px"><g stroke="#fff" stroke-width="10" opacity="0.6"><path d="M280 150L0 40M280 150L0 260M280 150L560 40M280 150L560 260M280 150L280 0M280 150L120 0M280 150L440 0M280 150L120 300M280 150L440 300"/></g></svg>
+    <div style="position: relative; transform: rotate(-4deg); background: #fff; border: 4px solid #111; padding: 6px 22px 10px; box-shadow: 8px 8px 0 #111">
+      <span style="font-family: 'Seymour One', sans-serif; font-size: 50px; line-height: 1; color: #e8202a; -webkit-text-stroke: 2px #111">FACTOR</span><span style="font-family: 'Seymour One', sans-serif; font-size: 50px; line-height: 1; color: #1f6fe0; -webkit-text-stroke: 2px #111">FICTION</span>
+    </div>
+    <div style="position: relative; background: #fff; border: 3px solid #111; padding: 6px 14px; font-family: Neucha, cursive; font-size: 22px; transform: rotate(2deg)">Выпуск №1: «Кто тут врёт?!»</div>
+    <div style="position: relative; margin-left: auto; display: flex; gap: 12px">
+      <button aria-label="Язык: русский" style="width: 58px; height: 58px; border: 4px solid #111; border-radius: 50%; background: #fff; color: #111; font-weight: 800; font-size: 17px; box-shadow: 4px 4px 0 #111">RU</button>
+      <button aria-label="Звук включён" style="width: 58px; height: 58px; border: 4px solid #111; border-radius: 50%; background: #fff; color: #111; display: flex; align-items: center; justify-content: center; box-shadow: 4px 4px 0 #111">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div style="position: relative; border: 4px solid #111; background: #fff; display: flex; flex-direction: column; gap: 14px; padding: 20px 24px; box-sizing: border-box; overflow: hidden">
+    <span style="position: absolute; left: 0; top: 0; background: #ffd60a; border-right: 3px solid #111; border-bottom: 3px solid #111; padding: 4px 12px; font-family: Neucha, cursive; font-size: 18px">Тем временем в штабе…</span>
+    <div style="display: flex; gap: 10px; margin-top: 30px">
+      <span style="font-weight: 800; font-size: 16px; padding: 8px 16px; border: 3px solid #111; background: #e8202a; color: #fff; box-shadow: 3px 3px 0 #111">СОЗДАТЬ ИГРУ</span>
+      <span style="font-weight: 800; font-size: 16px; padding: 8px 16px; border: 3px solid #111; background: #fff">ВОЙТИ ПО КОДУ</span>
+    </div>
+    <div style="display: flex; gap: 18px; align-items: flex-start">
+      <div style="position: relative; flex-shrink: 0; width: 130px; height: 130px; border: 3px solid #111; background-color: #8fd3ff; background-image: radial-gradient(#4aa8f0 30%, transparent 32%); background-size: 9px 9px">
+        <svg width="124" height="124" viewBox="0 0 100 100" aria-hidden="true"><path d="M16 100c3-20 16-30 34-30s31 10 34 30z" fill="#e8202a" stroke="#111" stroke-width="3"/><circle cx="50" cy="48" r="24" fill="#ffd9b0" stroke="#111" stroke-width="3"/><path d="M24 40c4-16 14-22 26-22s22 6 26 22c-8-6-16-8-26-8s-18 2-26 8z" fill="#111"/><path d="M30 44h40v8H30z" fill="#ffd60a" stroke="#111" stroke-width="2.5"/><circle cx="41" cy="48" r="3" fill="#111"/><circle cx="59" cy="48" r="3" fill="#111"/><path d="M42 62q8 6 16 0" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg>
+        <button aria-label="Сменить героя" style="position: absolute; right: -14px; bottom: -14px; width: 46px; height: 46px; border-radius: 50%; border: 3px solid #111; background: #ffd60a; color: #111; display: flex; align-items: center; justify-content: center; box-shadow: 3px 3px 0 #111">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>
+        </button>
+      </div>
+      <div style="flex: 1; position: relative; border: 3px solid #111; border-radius: 26px; background: #fff; padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 6px">
+        <svg aria-hidden="true" width="30" height="24" viewBox="0 0 30 24" style="position: absolute; left: -25px; top: 34px"><path d="M30 2L2 14 30 20" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M30 5v12" stroke="#fff" stroke-width="5"/></svg>
+        <label for="nick15" style="font-family: Neucha, cursive; font-size: 19px">Меня зовут…</label>
+        <input id="nick15" value="Детектив Лёша" style="height: 44px; border: none; border-bottom: 3px solid #111; background: transparent; color: #111; font-weight: 800; font-size: 22px; padding: 0 2px; outline: none">
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-weight: 800; font-size: 14px; letter-spacing: 0.08em">ВРЕМЯ НА ИСТОРИИ</span>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+        <button style="height: 46px; border: 3px solid #111; background: #fff; color: #111; font-weight: 800; font-size: 16px">30 сек</button>
+        <button style="height: 46px; border: 3px solid #111; background: #1f6fe0; color: #fff; font-weight: 800; font-size: 16px; box-shadow: 4px 4px 0 #111; transform: rotate(-2deg)">1 мин</button>
+        <button style="height: 46px; border: 3px solid #111; background: #fff; color: #111; font-weight: 800; font-size: 16px">2 мин</button>
+        <button style="height: 46px; border: 3px solid #111; background: #fff; color: #111; font-weight: 800; font-size: 16px">3 мин</button>
+      </div>
+    </div>
+    <div style="margin-top: auto; position: relative; align-self: center">
+      <svg aria-hidden="true" width="380" height="110" viewBox="0 0 380 110" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%)"><path d="M20 55L0 30l40 4L44 0l40 22L120 6l20 22 40-24 14 26 44-22 8 28 44-14-6 30 56 6-44 20 40 24-50 2 12 28-46-16-16 24-30-22-34 22-14-26-44 18 2-28-48 6 22-22L0 82z" fill="#ffd60a" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/></svg>
+      <button style="position: relative; height: 62px; padding: 0 30px; border: 4px solid #111; background: #e8202a; color: #fff; font-family: 'Seymour One', sans-serif; font-size: 20px; box-shadow: 5px 5px 0 #111; transform: rotate(-2deg)">НАЧАТЬ ИГРУ!</button>
+    </div>
+  </div>
+
+  <div style="position: relative; border: 4px solid #111; background-color: #fff; background-image: radial-gradient(rgba(232,32,42,0.16) 30%, transparent 32%); background-size: 10px 10px; display: flex; flex-direction: column; gap: 12px; padding: 20px 24px; box-sizing: border-box; overflow: hidden">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <span style="background: #ffd60a; border: 3px solid #111; padding: 4px 12px; font-family: Neucha, cursive; font-size: 18px">Глава 2 из 5</span>
+      <span style="margin-left: auto; font-family: 'Seymour One', sans-serif; font-size: 26px; color: #e8202a; -webkit-text-stroke: 1px #111">ТИК-ТАК 0:18</span>
+    </div>
+    <div style="display: flex; gap: 16px; flex: 1; min-height: 0">
+      <div style="flex-shrink: 0; width: 150px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px">
+        <svg width="150" height="200" viewBox="0 0 150 200" aria-hidden="true"><path d="M14 200c4-40 26-60 61-60s57 20 61 60z" fill="#1f6fe0" stroke="#111" stroke-width="4"/><path d="M30 70c-6 40 8 70 20 80h50c12-10 26-40 20-80z" fill="#7a3a1a" stroke="#111" stroke-width="4"/><circle cx="75" cy="82" r="36" fill="#ffd9b0" stroke="#111" stroke-width="4"/><path d="M38 74c4-26 20-36 37-36s33 10 37 36c-12-10-24-14-37-14s-25 4-37 14z" fill="#7a3a1a" stroke="#111" stroke-width="4" stroke-linejoin="round"/><circle cx="62" cy="84" r="4" fill="#111"/><circle cx="90" cy="84" r="4" fill="#111"/><path d="M58 74l10 3M94 74l-10 3" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M64 102q11 8 22 0" fill="#fff" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><circle cx="52" cy="96" r="5" fill="#ff7a8a" opacity="0.6"/><circle cx="100" cy="96" r="5" fill="#ff7a8a" opacity="0.6"/></svg>
+        <span style="font-family: 'Seymour One', sans-serif; font-size: 22px">МАША</span>
+      </div>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+        <span style="font-weight: 800; font-size: 17px">Какой пузырь говорит правду?</span>
+        <sc-for list="{{stories}}" as="s" hint-placeholder-count="2">
+          <button onClick="{{s.pick}}" style="{{s.style}}">
+            <svg aria-hidden="true" width="34" height="26" viewBox="0 0 34 26" style="position: absolute; left: -30px; bottom: 14px"><path d="M34 4L2 22 34 16" fill="{{s.bg}}" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M33 6v9" stroke="{{s.bg}}" stroke-width="5"/></svg>
+            <span style="font-family: Neucha, cursive; font-size: 22px; line-height: 1.25; text-align: left">{{s.text}}</span>
+            <sc-if value="{{s.on}}" hint-placeholder-val="{{ false }}">
+              <span style="position: absolute; right: -12px; top: -18px; transform: rotate(10deg); background: #ffd60a; border: 3px solid #111; padding: 4px 10px; font-family: 'Seymour One', sans-serif; font-size: 15px; color: #e8202a; box-shadow: 3px 3px 0 #111">ПРАВДА!</span>
+            </sc-if>
+          </button>
+        </sc-for>
+        <div style="margin-top: auto; display: flex; align-items: center; gap: 8px">
+          <span style="font-weight: 800; font-size: 13px; letter-spacing: 0.08em">ДУМАЮТ:</span>
+          <span style="border: 3px solid #111; border-radius: 16px; background: #fff; padding: 2px 12px; font-family: Neucha, cursive; font-size: 18px">Оля</span>
+          <span style="border: 3px solid #111; border-radius: 16px; background: #fff; padding: 2px 12px; font-family: Neucha, cursive; font-size: 18px">Дима</span>
+          <span style="border: 3px solid #111; border-radius: 16px; background: #fff; padding: 2px 12px; font-family: Neucha, cursive; font-size: 18px">Костя</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="grid-column: 1 / 3; display: flex; justify-content: center; align-items: center; gap: 30px; background: #fff; border: 4px solid #111; font-weight: 800; font-size: 13px; letter-spacing: 0.1em">
+    <a href="#">КАК ИГРАТЬ</a><a href="#">ПРАВИЛА</a><a href="#">КОНТАКТЫ</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { picked: 'a' }; }
+  renderVals() {
+    const base = 'position: relative; display: flex; align-items: center; width: 100%; padding: 16px 20px; border: 3px solid #111; border-radius: 30px; color: #111; margin-left: 18px; width: calc(100% - 18px); box-sizing: border-box; ';
+    const list = [
+      { id: 'a', text: 'Я однажды выиграла конкурс по поеданию пельменей!' },
+      { id: 'b', text: 'Я ни разу в жизни не была на море…' },
+    ];
+    return {
+      stories: list.map((s) => {
+        const on = this.state.picked === s.id;
+        const bg = on ? '#ffd60a' : '#ffffff';
+        return {
+          ...s,
+          on,
+          bg,
+          pick: () => this.setState({ picked: s.id }),
+          style: base + `background: ${bg}; ` + (on ? 'box-shadow: 6px 6px 0 #111; transform: rotate(-1deg)' : 'box-shadow: 3px 3px 0 #111; transform: none'),
+        };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Мемфис 80-х: главный экран и голосование</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Montserrat+Alternates:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1a1a1a}a:hover{color:#e0475b}
+.ff7 button,.ff7 input{font-family:inherit}
+.ff7 button{cursor:pointer}
+</style>
+</helmet>
+<div class="ff7" style="width: 1280px; height: 800px; box-sizing: border-box; padding: 30px 44px 20px; position: relative; overflow: hidden; font-family: 'Montserrat Alternates', sans-serif; color: #1a1a1a; background-color: #fdf3e4; background-image: radial-gradient(#1a1a1a 1.4px, transparent 1.6px); background-size: 28px 28px; display: flex; flex-direction: column; gap: 22px">
+  <svg aria-hidden="true" width="1280" height="800" viewBox="0 0 1280 800" style="position: absolute; inset: 0" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="1210" cy="90" r="120" fill="#4ecdc4"/>
+    <path d="M-20 700l60-60 60 60 60-60 60 60" fill="none" stroke="#e0475b" stroke-width="12"/>
+    <path d="M1100 760l70-120 70 120z" fill="#ffe14f" stroke="#1a1a1a" stroke-width="4"/>
+    <path d="M520 30c30-30 60 30 90 0s60 30 90 0" fill="none" stroke="#9b7be8" stroke-width="10"/>
+    <rect x="30" y="230" width="46" height="46" fill="none" stroke="#1a1a1a" stroke-width="5" transform="rotate(20 53 253)"/>
+  </svg>
+
+  <div style="position: relative; display: flex; align-items: center; gap: 22px">
+    <div style="transform: rotate(-3deg); background: #1a1a1a; padding: 12px 22px 14px; box-shadow: 8px 8px 0 #e0475b">
+      <span style="font-family: 'Rubik Mono One', sans-serif; font-size: 40px; line-height: 1; color: #fdf3e4">FACTOR</span><span style="font-family: 'Rubik Mono One', sans-serif; font-size: 40px; line-height: 1; color: #ffe14f">FICTION</span>
+    </div>
+    <span style="font-weight: 800; font-size: 16px; letter-spacing: 0.08em; background: #9b7be8; color: #fff; padding: 8px 14px; transform: rotate(2deg); border: 3px solid #1a1a1a">правда или ложь?</span>
+    <div style="margin-left: auto; display: flex; gap: 12px">
+      <button aria-label="Язык: русский" style="width: 56px; height: 56px; border-radius: 50%; border: 3px solid #1a1a1a; background: #ffe14f; color: #1a1a1a; font-weight: 800; font-size: 16px; box-shadow: 4px 4px 0 #1a1a1a">RU</button>
+      <button aria-label="Звук включён" style="width: 56px; height: 56px; border-radius: 50%; border: 3px solid #1a1a1a; background: #fff; color: #1a1a1a; display: flex; align-items: center; justify-content: center; box-shadow: 4px 4px 0 #1a1a1a">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div style="position: relative; flex: 1; display: flex; gap: 34px; min-height: 0">
+
+    <div style="flex: 1.15; display: flex; flex-direction: column; background: #fff; border: 3px solid #1a1a1a; box-shadow: 12px 12px 0 #4ecdc4">
+      <div style="height: 18px; border-bottom: 3px solid #1a1a1a; background: repeating-linear-gradient(-45deg, #e0475b 0 10px, #fff 10px 20px)"></div>
+      <div style="display: flex; gap: 10px; padding: 18px 28px 0">
+        <span style="font-weight: 800; font-size: 17px; padding: 9px 18px; border: 3px solid #1a1a1a; border-radius: 999px; background: #1a1a1a; color: #fff">Создать игру</span>
+        <span style="font-weight: 700; font-size: 17px; padding: 9px 18px; border: 3px solid #1a1a1a; border-radius: 999px; color: #1a1a1a">Войти по коду</span>
+      </div>
+      <div style="flex: 1; padding: 22px 28px 26px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
+        <div style="display: flex; gap: 30px; align-items: center">
+          <div style="position: relative; flex-shrink: 0">
+            <svg width="160" height="160" viewBox="0 0 100 100" aria-hidden="true" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round"><rect x="8" y="8" width="84" height="84" rx="42" fill="#ffe14f"/><path d="M14 30l10-14 10 14 10-14 10 14 10-14 10 14 10-14" fill="none" stroke="#e0475b" stroke-width="6" stroke-linecap="round"/><circle cx="36" cy="50" r="7" fill="#1a1a1a"/><circle cx="64" cy="50" r="7" fill="#1a1a1a"/><path d="M50 52l-6 14h12z" fill="#4ecdc4"/><path d="M36 76h28" stroke-width="5" stroke-linecap="round"/></svg>
+            <button aria-label="Сменить персонажа" style="position: absolute; right: -10px; bottom: -6px; width: 50px; height: 50px; border-radius: 50%; border: 3px solid #1a1a1a; background: #9b7be8; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 3px 3px 0 #1a1a1a">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>
+            </button>
+          </div>
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 10px">
+            <label for="nick7" style="font-family: 'Rubik Mono One', sans-serif; font-size: 15px">ТВОЙ НИК</label>
+            <input id="nick7" value="Детектив Лёша" style="height: 58px; border: 3px solid #1a1a1a; border-radius: 999px; background: #fdf3e4; color: #1a1a1a; font-size: 22px; font-weight: 700; padding: 0 22px; outline: none">
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span style="font-family: 'Rubik Mono One', sans-serif; font-size: 14px">ВРЕМЯ НА ИСТОРИИ</span>
+          <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+            <button style="height: 50px; border: 3px solid #1a1a1a; border-radius: 999px; background: #fff; color: #1a1a1a; font-weight: 800; font-size: 17px">30 сек</button>
+            <button style="height: 50px; border: 3px solid #1a1a1a; border-radius: 999px; background: #4ecdc4; color: #1a1a1a; font-weight: 800; font-size: 17px; box-shadow: 4px 4px 0 #1a1a1a">1 мин</button>
+            <button style="height: 50px; border: 3px solid #1a1a1a; border-radius: 999px; background: #fff; color: #1a1a1a; font-weight: 800; font-size: 17px">2 мин</button>
+            <button style="height: 50px; border: 3px solid #1a1a1a; border-radius: 999px; background: #fff; color: #1a1a1a; font-weight: 800; font-size: 17px">3 мин</button>
+          </div>
+        </div>
+        <button style="margin-top: auto; align-self: center; height: 66px; padding: 0 44px; border: 3px solid #1a1a1a; border-radius: 999px; background: #e0475b; color: #fff; font-family: 'Rubik Mono One', sans-serif; font-size: 20px; box-shadow: 6px 6px 0 #1a1a1a">СОЗДАТЬ КОМНАТУ</button>
+      </div>
+    </div>
+
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 14px; background: #fff; border: 3px solid #1a1a1a; box-shadow: 12px 12px 0 #9b7be8; padding: 22px 26px; box-sizing: border-box; margin-top: 26px; transform: rotate(1.2deg)">
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <span style="font-family: 'Rubik Mono One', sans-serif; font-size: 18px">РАУНД 2/5</span>
+        <span style="width: 54px; height: 54px; border-radius: 50%; border: 3px solid #1a1a1a; background: #ffe14f; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px">18</span>
+      </div>
+      <div style="height: 16px; border: 3px solid #1a1a1a; border-radius: 999px; overflow: hidden; background: #fdf3e4"><div style="width: 60%; height: 100%; background: repeating-linear-gradient(90deg, #4ecdc4 0 14px, #1a1a1a 14px 17px)"></div></div>
+      <div style="display: flex; align-items: center; gap: 14px">
+        <svg width="54" height="54" viewBox="0 0 100 100" aria-hidden="true" stroke="#1a1a1a" stroke-width="5"><rect x="6" y="6" width="88" height="88" fill="#9b7be8"/><circle cx="36" cy="46" r="7" fill="#1a1a1a"/><circle cx="64" cy="46" r="7" fill="#1a1a1a"/><path d="M34 68q16-10 32 0" fill="none" stroke-linecap="round"/></svg>
+        <div style="display: flex; flex-direction: column">
+          <span style="font-size: 15px; font-weight: 700; color: #555">истории игрока</span>
+          <span style="font-family: 'Rubik Mono One', sans-serif; font-size: 22px">МАША</span>
+        </div>
+      </div>
+      <span style="font-weight: 800; font-size: 18px">Какая история правдивая?</span>
+      <sc-for list="{{stories}}" as="s" hint-placeholder-count="2">
+        <button onClick="{{s.pick}}" style="{{s.style}}">
+          <span style="{{s.badge}}">{{s.letter}}</span>
+          <span style="flex: 1; text-align: left; font-size: 17px; font-weight: 700; line-height: 1.35">{{s.text}}</span>
+        </button>
+      </sc-for>
+      <div style="display: flex; align-items: center; gap: 10px; margin-top: auto">
+        <span style="font-family: 'Rubik Mono One', sans-serif; font-size: 12px">ГОЛОСУЮТ</span>
+        <sc-for list="{{voters}}" as="v" hint-placeholder-count="3">
+          <svg width="38" height="38" viewBox="0 0 100 100" role="img" aria-label="{{v.name}}" stroke="#1a1a1a" stroke-width="8"><circle cx="50" cy="50" r="42" fill="{{v.color}}"/><circle cx="37" cy="46" r="5" fill="#1a1a1a"/><circle cx="63" cy="46" r="5" fill="#1a1a1a"/><path d="M36 64h28" stroke-linecap="round"/></svg>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div style="position: relative; display: flex; justify-content: center; gap: 30px; font-size: 14px; font-weight: 800">
+    <a href="#">как играть</a><a href="#">правила</a><a href="#">контакты</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { picked: 'a' }; }
+  renderVals() {
+    const base = 'display: flex; align-items: center; gap: 14px; width: 100%; padding: 13px 16px; color: #1a1a1a; border: 3px solid #1a1a1a; border-radius: 18px; ';
+    const list = [
+      { id: 'a', letter: 'А', text: 'Я однажды выиграла конкурс по поеданию пельменей' },
+      { id: 'b', letter: 'Б', text: 'Я ни разу в жизни не была на море' },
+    ];
+    return {
+      stories: list.map((s) => {
+        const on = this.state.picked === s.id;
+        return {
+          ...s,
+          pick: () => this.setState({ picked: s.id }),
+          style: base + (on ? 'background: #ffe14f; box-shadow: 6px 6px 0 #e0475b' : 'background: #fdf3e4; box-shadow: none'),
+          badge: 'width: 40px; height: 40px; flex-shrink: 0; border: 3px solid #1a1a1a; display: flex; align-items: center; justify-content: center; font-family: \'Rubik Mono One\', sans-serif; font-size: 15px; ' + (on ? 'background: #e0475b; color: #fff; border-radius: 50%' : 'background: #fff; color: #1a1a1a; border-radius: 10px'),
+        };
+      }),
+      voters: [
+        { name: 'Оля', color: '#e0475b' },
+        { name: 'Дима', color: '#4ecdc4' },
+        { name: 'Костя', color: '#ffe14f' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

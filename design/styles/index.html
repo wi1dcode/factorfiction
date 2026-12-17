@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>FactorFiction: варианты стиля</title>
+<style>
+body{margin:0;padding:32px 40px 60px;background:#f4f1ea;font-family:system-ui,sans-serif;color:#1d1b18}
+h1{margin:0 0 6px;font-size:28px}
+p{margin:0 0 28px;color:#5f5a52}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:28px}
+.card{display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none;font-weight:600}
+.frame{position:relative;aspect-ratio:1280/800;overflow:hidden;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.12);background:#ddd}
+.frame iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none}
+.card:hover .frame{box-shadow:0 0 0 3px #1d1b18}
+</style>
+</head>
+<body>
+<h1>FactorFiction: 15 вариантов стиля</h1>
+<p>Главный экран и голосование в каждом стиле. Нажмите на карточку, чтобы открыть макет целиком (истории в нём кликабельны).</p>
+<div class="grid">
+    <a class="card" href="Main.dc.html" target="_blank" rel="noopener">
+      <div class="frame"><iframe src="Main.dc.html" loading="lazy" tabindex="-1" title="1 · Вечеринка (как Gartic)"></iframe></div>
+      <span>1 · Вечеринка (как Gartic)</span>
+    </a>
+    <a class="card" href="Sunset.dc.html" target="_blank" rel="noopener">
+      <div class="frame"><iframe src="Sunset.dc.html" loading="lazy" tabindex="-1" title="2 · Закатные стикеры"></iframe></div>
+      <span>2 · Закатные стикеры</span>
+    </a>
+    <a class="card" href="Doodle.dc.html" target="_blank" rel="noopener">
+      <div class="frame"><iframe src="Doodle.dc.html" loading="lazy" tabindex="-1" title="3 · Тетрадь с каракулями"></iframe></div>
+      <span>3 · Тетрадь с каракулями</span>
+    </a>
+    <a class="card" href="Dossier.dc.html" target="_blank" rel="noopener">
+      <div class="frame"><iframe src="Dossier.dc.html" loading="lazy" tabindex="-1" title="4 · Детективное досье"></iframe></div>
+      <span>4 · Детективное досье</span>
+    </a>
+    <a class="card" href="Brutal.dc.html" target="_blank" rel="noopener">
+      <div class="frame"><iframe src="Brutal.dc.html" loading="lazy" tabindex="-1" title="5 · Поп-брутализм"></iframe></div>
+      <span>5 · Поп-брутализм</span>
+    </a>
+    <a class="card" href="Arcade.dc.html" target="_blank" rel="noopener">
+      <div class="frame"><iframe src="Arcade.dc.html" loading="lazy" tabindex="-1" title="6 · Пиксельная аркада"></iframe></div>
+      <span>6 · Пиксельная аркада</span>
+    </a>
+    <a class="card" href="Memphis.dc.html" target="_blank" rel="noopener">
+      <div class="frame"><iframe src="Memphis.dc.html" loading="lazy" tabindex="-1" title="7 · Мемфис 80-х"></iframe></div>
+      <span>7 · Мемфис 80-х</span>
+    </a>
+    <a class="card" href="Poker.dc.html" target="_blank" rel="noopener">
+      <div class="frame"><iframe src="Poker.dc.html" loading="lazy" tabindex="-1" title="8 · Покерный стол"></iframe></div>
+      <span>8 · Покерный стол</span>
+    </a>
+    <a class="card" href="Tabloid.dc.html" target="_blank" rel="noopener">
+      <div class="frame"><iframe src="Tabloid.dc.html" loading="lazy" tabindex="-1" title="9 · Жёлтая пресса"></iframe></div>
+      <span>9 · Жёлтая пресса</span>
+    </a>
+    <a class="card" href="Clay.dc.html" target="_blank" rel="noopener">
+      <div class="frame"><iframe src="Clay.dc.html" loading="lazy" tabindex="-1" title="10 · Пластилин 3D"></iframe></div>
+      <span>10 · Пластилин 3D</span>
+    </a>
+    <a class="card" href="Theatre.dc.html" target="_blank" rel="noopener">
+      <div class="frame"><iframe src="Theatre.dc.html" loading="lazy" tabindex="-1" title="11 · Театр масок"></iframe></div>
+      <span>11 · Театр масок</span>
+    </a>
+    <a class="card" href="Polygraph.dc.html" target="_blank" rel="noopener">
+      <div class="frame"><iframe src="Polygraph.dc.html" loading="lazy" tabindex="-1" title="12 · Полиграф"></iframe></div>
+      <span>12 · Полиграф</span>
+    </a>
+    <a class="card" href="Storybook.dc.html" target="_blank" rel="noopener">
+      <div class="frame"><iframe src="Storybook.dc.html" loading="lazy" tabindex="-1" title="13 · Сказка про длинный нос"></iframe></div>
+      <span>13 · Сказка про длинный нос</span>
+    </a>
+    <a class="card" href="Tarot.dc.html" target="_blank" rel="noopener">
+      <div class="frame"><iframe src="Tarot.dc.html" loading="lazy" tabindex="-1" title="14 · Оракул Таро"></iframe></div>
+      <span>14 · Оракул Таро</span>
+    </a>
+    <a class="card" href="Comic.dc.html" target="_blank" rel="noopener">
+      <div class="frame"><iframe src="Comic.dc.html" loading="lazy" tabindex="-1" title="15 · Комикс поп-арт"></iframe></div>
+      <span>15 · Комикс поп-арт</span>
+    </a>
+</div>
+<script>
+function fit(){document.querySelectorAll('.frame').forEach(function(f){f.firstElementChild.style.transform='scale('+(f.clientWidth/1280)+')'})}
+addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>

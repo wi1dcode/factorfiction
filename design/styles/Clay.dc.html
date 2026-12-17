@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Пластилин 3D: главный экран и голосование</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#5b4bb7}a:hover{color:#2e2470}
+.ff10 button,.ff10 input{font-family:inherit}
+.ff10 button{cursor:pointer}
+</style>
+</helmet>
+<div class="ff10" style="width: 1280px; height: 800px; box-sizing: border-box; padding: 28px 44px 18px; position: relative; overflow: hidden; font-family: 'M PLUS Rounded 1c', system-ui, sans-serif; color: #2e2470; background: linear-gradient(135deg, #e6e0ff 0%, #f6e6ff 50%, #ffe5dc 100%); display: flex; flex-direction: column; gap: 20px">
+  <div aria-hidden="true" style="position: absolute; left: -60px; top: 470px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff 0%, #ffb4c9 22%, #f07aa0 70%, #c9557d 100%); box-shadow: 0 30px 50px rgba(201,85,125,0.3)"></div>
+  <div aria-hidden="true" style="position: absolute; right: 40px; top: -50px; width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff 0%, #b5f0dc 22%, #5fd3ad 70%, #33a582 100%); box-shadow: 0 24px 40px rgba(51,165,130,0.3)"></div>
+  <div aria-hidden="true" style="position: absolute; right: 120px; bottom: 30px; width: 70px; height: 70px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff 0%, #ffe39a 25%, #ffc23d 70%, #d9961a 100%)"></div>
+
+  <div style="position: relative; display: flex; align-items: center; justify-content: space-between">
+    <button aria-label="Язык: русский" style="height: 52px; padding: 0 22px; border-radius: 999px; border: none; background: #f8f5ff; color: #2e2470; font-weight: 800; font-size: 16px; box-shadow: inset -3px -4px 8px rgba(91,75,183,0.15), inset 3px 3px 6px #fff, 0 8px 18px rgba(91,75,183,0.18)">RU</button>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 10px 30px 12px; border-radius: 999px; background: linear-gradient(180deg, #8f7bff, #6a55e8); box-shadow: inset 0 -8px 14px rgba(40,20,140,0.35), inset 0 6px 10px rgba(255,255,255,0.45), 0 14px 28px rgba(106,85,232,0.4)">
+        <span style="font-weight: 800; font-size: 42px; line-height: 1; color: #fff; text-shadow: 0 3px 0 rgba(40,20,140,0.4)">factor<span style="color: #ffd6e5">fiction</span></span>
+      </div>
+      <span style="font-weight: 700; font-size: 15px; letter-spacing: 0.18em; color: #6f62b8">правда или ложь</span>
+    </div>
+    <button aria-label="Звук включён" style="width: 52px; height: 52px; border-radius: 50%; border: none; background: #f8f5ff; color: #2e2470; display: flex; align-items: center; justify-content: center; box-shadow: inset -3px -4px 8px rgba(91,75,183,0.15), inset 3px 3px 6px #fff, 0 8px 18px rgba(91,75,183,0.18)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+    </button>
+  </div>
+
+  <div style="position: relative; flex: 1; display: flex; gap: 30px; min-height: 0">
+
+    <div style="flex: 1.15; display: flex; flex-direction: column; gap: 20px; padding: 24px 30px; border-radius: 40px; background: #fbf9ff; box-sizing: border-box; box-shadow: inset -8px -10px 20px rgba(91,75,183,0.12), inset 8px 8px 16px #fff, 0 24px 50px rgba(91,75,183,0.2)">
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 6px; border-radius: 999px; background: #ece8fb; box-shadow: inset 3px 4px 8px rgba(91,75,183,0.18), inset -3px -3px 6px #fff">
+        <span style="text-align: center; padding: 11px 0; border-radius: 999px; background: #fff; font-weight: 800; font-size: 17px; box-shadow: 0 4px 10px rgba(91,75,183,0.2)">Создать игру</span>
+        <span style="text-align: center; padding: 11px 0; font-weight: 700; font-size: 17px; color: #6f62b8">Войти по коду</span>
+      </div>
+      <div style="display: flex; gap: 28px; align-items: center">
+        <div style="position: relative; flex-shrink: 0">
+          <svg width="160" height="160" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="ff10a" cx="35%" cy="28%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset="0.2" stop-color="#ffd18a"/><stop offset="0.75" stop-color="#ffa23d"/><stop offset="1" stop-color="#d9741a"/></radialGradient></defs><ellipse cx="50" cy="94" rx="30" ry="5" fill="rgba(91,75,183,0.18)"/><path d="M50 8c26 0 42 20 42 44S74 90 50 90 8 78 8 52 24 8 50 8z" fill="url(#ff10a)"/><ellipse cx="36" cy="48" rx="8" ry="10" fill="#2e2470"/><ellipse cx="64" cy="48" rx="8" ry="10" fill="#2e2470"/><circle cx="39" cy="44" r="3" fill="#fff"/><circle cx="67" cy="44" r="3" fill="#fff"/><path d="M40 66q10 9 20 0" fill="none" stroke="#2e2470" stroke-width="4.5" stroke-linecap="round"/><ellipse cx="25" cy="62" rx="6" ry="4" fill="#ff7aa0" opacity="0.55"/><ellipse cx="75" cy="62" rx="6" ry="4" fill="#ff7aa0" opacity="0.55"/></svg>
+          <button aria-label="Сменить персонажа" style="position: absolute; right: -6px; bottom: 6px; width: 50px; height: 50px; border-radius: 50%; border: none; background: linear-gradient(180deg, #7ee8c4, #3fbf95); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 -5px 8px rgba(0,90,60,0.3), inset 0 4px 6px rgba(255,255,255,0.5), 0 8px 14px rgba(63,191,149,0.4)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>
+          </button>
+        </div>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 10px">
+          <label for="nick10" style="font-weight: 800; font-size: 19px">Как тебя зовут?</label>
+          <input id="nick10" value="Детектив Лёша" style="height: 58px; border-radius: 999px; border: none; background: #ece8fb; color: #2e2470; font-size: 21px; font-weight: 700; padding: 0 24px; outline: none; box-shadow: inset 4px 5px 10px rgba(91,75,183,0.2), inset -4px -4px 8px #fff">
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <span style="font-weight: 800; font-size: 15px; color: #6f62b8">Время на истории</span>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+          <button style="height: 50px; border-radius: 999px; border: none; background: #f8f5ff; color: #2e2470; font-weight: 700; font-size: 16px; box-shadow: inset -3px -4px 8px rgba(91,75,183,0.14), inset 3px 3px 6px #fff, 0 6px 12px rgba(91,75,183,0.14)">30 сек</button>
+          <button style="height: 50px; border-radius: 999px; border: none; background: linear-gradient(180deg, #ffb4cb, #f27aa0); color: #fff; font-weight: 800; font-size: 16px; box-shadow: inset 0 -5px 9px rgba(160,30,80,0.3), inset 0 4px 6px rgba(255,255,255,0.5), 0 8px 16px rgba(242,122,160,0.4)">1 мин</button>
+          <button style="height: 50px; border-radius: 999px; border: none; background: #f8f5ff; color: #2e2470; font-weight: 700; font-size: 16px; box-shadow: inset -3px -4px 8px rgba(91,75,183,0.14), inset 3px 3px 6px #fff, 0 6px 12px rgba(91,75,183,0.14)">2 мин</button>
+          <button style="height: 50px; border-radius: 999px; border: none; background: #f8f5ff; color: #2e2470; font-weight: 700; font-size: 16px; box-shadow: inset -3px -4px 8px rgba(91,75,183,0.14), inset 3px 3px 6px #fff, 0 6px 12px rgba(91,75,183,0.14)">3 мин</button>
+        </div>
+      </div>
+      <button style="margin-top: auto; height: 68px; border-radius: 999px; border: none; background: linear-gradient(180deg, #8f7bff, #6a55e8); color: #fff; font-weight: 800; font-size: 22px; box-shadow: inset 0 -8px 14px rgba(40,20,140,0.35), inset 0 6px 10px rgba(255,255,255,0.45), 0 14px 28px rgba(106,85,232,0.4)">Создать комнату</button>
+    </div>
+
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 22px 26px; border-radius: 40px; background: #fbf9ff; box-sizing: border-box; margin-top: 12px; box-shadow: inset -8px -10px 20px rgba(91,75,183,0.12), inset 8px 8px 16px #fff, 0 24px 50px rgba(91,75,183,0.2)">
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <span style="font-weight: 800; font-size: 21px">Раунд 2 из 5</span>
+        <span style="font-weight: 800; font-size: 16px; padding: 7px 16px; border-radius: 999px; background: #ece8fb; box-shadow: inset 2px 3px 6px rgba(91,75,183,0.2)">0:18</span>
+      </div>
+      <div style="height: 18px; border-radius: 999px; background: #ece8fb; padding: 3px; box-sizing: border-box; box-shadow: inset 2px 3px 6px rgba(91,75,183,0.2)"><div style="width: 60%; height: 100%; border-radius: 999px; background: linear-gradient(180deg, #7ee8c4, #3fbf95); box-shadow: inset 0 3px 3px rgba(255,255,255,0.5)"></div></div>
+      <div style="display: flex; align-items: center; gap: 12px">
+        <svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="ff10b" cx="35%" cy="28%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset="0.2" stop-color="#c9bcff"/><stop offset="0.75" stop-color="#8f7bff"/><stop offset="1" stop-color="#5b4bb7"/></radialGradient></defs><circle cx="50" cy="50" r="44" fill="url(#ff10b)"/><ellipse cx="37" cy="48" rx="6" ry="8" fill="#2e2470"/><ellipse cx="63" cy="48" rx="6" ry="8" fill="#2e2470"/><path d="M42 66h16" stroke="#2e2470" stroke-width="5" stroke-linecap="round"/></svg>
+        <div style="display: flex; flex-direction: column">
+          <span style="font-size: 14px; font-weight: 700; color: #6f62b8">истории игрока</span>
+          <span style="font-weight: 800; font-size: 23px">Маша</span>
+        </div>
+      </div>
+      <span style="font-weight: 800; font-size: 17px; text-align: center">Какая история правда?</span>
+      <sc-for list="{{stories}}" as="s" hint-placeholder-count="2">
+        <button onClick="{{s.pick}}" style="{{s.style}}">
+          <span style="{{s.badge}}">{{s.letter}}</span>
+          <span style="flex: 1; text-align: left; font-size: 17px; font-weight: 700; line-height: 1.4">{{s.text}}</span>
+        </button>
+      </sc-for>
+      <div style="display: flex; align-items: center; gap: 10px; margin-top: auto">
+        <span style="font-weight: 800; font-size: 14px; color: #6f62b8">голосуют</span>
+        <sc-for list="{{voters}}" as="v" hint-placeholder-count="3">
+          <svg width="40" height="40" viewBox="0 0 100 100" role="img" aria-label="{{v.name}}"><circle cx="50" cy="50" r="44" fill="{{v.color}}"/><ellipse cx="36" cy="32" rx="14" ry="9" fill="#fff" opacity="0.55"/><circle cx="38" cy="50" r="6" fill="#2e2470"/><circle cx="62" cy="50" r="6" fill="#2e2470"/><path d="M40 66q10 8 20 0" fill="none" stroke="#2e2470" stroke-width="6" stroke-linecap="round"/></svg>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div style="position: relative; display: flex; justify-content: center; gap: 30px; font-size: 14px; font-weight: 700">
+    <a href="#">как играть</a><a href="#">правила</a><a href="#">контакты</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { picked: 'a' }; }
+  renderVals() {
+    const base = 'display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 18px; border-radius: 26px; border: none; color: #2e2470; ';
+    const list = [
+      { id: 'a', letter: 'А', text: 'Я однажды выиграла конкурс по поеданию пельменей' },
+      { id: 'b', letter: 'Б', text: 'Я ни разу в жизни не была на море' },
+    ];
+    return {
+      stories: list.map((s) => {
+        const on = this.state.picked === s.id;
+        return {
+          ...s,
+          pick: () => this.setState({ picked: s.id }),
+          style: base + (on
+            ? 'background: linear-gradient(180deg, #fff1c9, #ffd97a); box-shadow: inset 0 -6px 10px rgba(200,140,20,0.3), inset 0 5px 8px rgba(255,255,255,0.7), 0 12px 22px rgba(255,180,40,0.35)'
+            : 'background: #f8f5ff; box-shadow: inset -4px -5px 10px rgba(91,75,183,0.12), inset 4px 4px 8px #fff, 0 8px 16px rgba(91,75,183,0.14)'),
+          badge: 'width: 42px; height: 42px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; ' + (on
+            ? 'background: linear-gradient(180deg, #8f7bff, #6a55e8); color: #fff; box-shadow: inset 0 -4px 6px rgba(40,20,140,0.35), inset 0 3px 5px rgba(255,255,255,0.45)'
+            : 'background: #ece8fb; color: #2e2470; box-shadow: inset 2px 3px 6px rgba(91,75,183,0.2)'),
+        };
+      }),
+      voters: [
+        { name: 'Оля', color: '#f27aa0' },
+        { name: 'Дима', color: '#5fd3ad' },
+        { name: 'Костя', color: '#ffc23d' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

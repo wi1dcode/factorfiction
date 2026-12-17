@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Поп-брутализм: главный экран и голосование</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800;900&family=Golos+Text:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#111}a:hover{color:#3d5afe}
+.ff5 button,.ff5 input{font-family:inherit}
+.ff5 button{cursor:pointer}
+</style>
+</helmet>
+<div class="ff5" style="width: 1280px; height: 800px; box-sizing: border-box; padding: 28px 40px 18px; position: relative; overflow: hidden; font-family: 'Golos Text', system-ui, sans-serif; color: #111; background-color: #ffe14d; background-image: linear-gradient(rgba(0,0,0,0.07) 2px, transparent 2px), linear-gradient(90deg, rgba(0,0,0,0.07) 2px, transparent 2px); background-size: 64px 64px; display: flex; flex-direction: column; gap: 20px">
+
+  <div style="display: flex; align-items: stretch; gap: 16px">
+    <div style="flex: 1; display: flex; align-items: center; gap: 18px; background: #111; color: #fff; border: 3px solid #111; padding: 12px 24px; box-shadow: 6px 6px 0 #3d5afe">
+      <span style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: 46px; line-height: 1; letter-spacing: -0.02em">FACTOR<span style="color: #ffe14d">/</span>FICTION</span>
+      <span style="margin-left: auto; font-weight: 900; font-size: 15px; letter-spacing: 0.12em; background: #ff4fa0; color: #111; padding: 8px 14px">ПРАВДА ИЛИ ЛОЖЬ</span>
+    </div>
+    <button aria-label="Язык: русский" style="width: 90px; border: 3px solid #111; background: #fff; color: #111; font-weight: 900; font-size: 18px; box-shadow: 6px 6px 0 #111">RU</button>
+    <button aria-label="Звук включён" style="width: 74px; border: 3px solid #111; background: #fff; color: #111; display: flex; align-items: center; justify-content: center; box-shadow: 6px 6px 0 #111">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+    </button>
+  </div>
+
+  <div style="flex: 1; display: flex; gap: 26px; min-height: 0">
+
+    <div style="flex: 1.2; display: flex; flex-direction: column; background: #fff; border: 3px solid #111; box-shadow: 8px 8px 0 #111">
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 3px solid #111">
+        <div style="padding: 16px 0; text-align: center; background: #3d5afe; color: #fff; font-family: Unbounded, sans-serif; font-weight: 900; font-size: 17px; border-right: 3px solid #111">СОЗДАТЬ ИГРУ</div>
+        <div style="padding: 16px 0; text-align: center; font-family: Unbounded, sans-serif; font-weight: 800; font-size: 17px; color: #555">ВОЙТИ ПО КОДУ</div>
+      </div>
+      <div style="flex: 1; padding: 26px 30px; display: flex; flex-direction: column; gap: 22px; box-sizing: border-box">
+        <div style="display: flex; gap: 28px; align-items: center">
+          <div style="position: relative; flex-shrink: 0">
+            <svg width="164" height="164" viewBox="0 0 100 100" aria-hidden="true"><rect x="3" y="3" width="94" height="94" fill="#00d17a" stroke="#111" stroke-width="4"/><rect x="22" y="34" width="20" height="20" fill="#fff" stroke="#111" stroke-width="4"/><rect x="58" y="34" width="20" height="20" fill="#fff" stroke="#111" stroke-width="4"/><rect x="30" y="42" width="8" height="8" fill="#111"/><rect x="66" y="42" width="8" height="8" fill="#111"/><path d="M30 68h40v8H30z" fill="#111"/><path d="M3 3h94v14H3z" fill="#111"/></svg>
+            <button aria-label="Сменить персонажа" style="position: absolute; right: -14px; bottom: -14px; width: 50px; height: 50px; border: 3px solid #111; background: #ff4fa0; color: #111; display: flex; align-items: center; justify-content: center; box-shadow: 4px 4px 0 #111">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>
+            </button>
+          </div>
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 10px">
+            <label for="nick5" style="font-weight: 900; font-size: 15px; letter-spacing: 0.12em">ТВОЙ НИК</label>
+            <input id="nick5" value="Детектив Лёша" style="height: 60px; border: 3px solid #111; background: #fff; color: #111; font-size: 24px; font-weight: 700; padding: 0 16px; outline: none; box-shadow: inset 0 -6px 0 #ffe14d">
+            <span style="font-size: 14px; font-weight: 500; color: #444">Персонаж меняется по кнопке на аватаре</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span style="font-weight: 900; font-size: 15px; letter-spacing: 0.12em">ВРЕМЯ НА ИСТОРИИ</span>
+          <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+            <button style="height: 50px; border: 3px solid #111; background: #fff; color: #111; font-weight: 900; font-size: 17px">30 сек</button>
+            <button style="height: 50px; border: 3px solid #111; background: #111; color: #ffe14d; font-weight: 900; font-size: 17px">1 мин</button>
+            <button style="height: 50px; border: 3px solid #111; background: #fff; color: #111; font-weight: 900; font-size: 17px">2 мин</button>
+            <button style="height: 50px; border: 3px solid #111; background: #fff; color: #111; font-weight: 900; font-size: 17px">3 мин</button>
+          </div>
+        </div>
+        <button style="margin-top: auto; height: 68px; border: 3px solid #111; background: #ff4fa0; color: #111; font-family: Unbounded, sans-serif; font-weight: 900; font-size: 22px; display: flex; align-items: center; justify-content: center; gap: 14px; box-shadow: 6px 6px 0 #111">
+          СОЗДАТЬ КОМНАТУ
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div style="flex: 1; display: flex; flex-direction: column; background: #fff; border: 3px solid #111; box-shadow: 8px 8px 0 #111">
+      <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 22px; border-bottom: 3px solid #111; background: #111; color: #fff">
+        <span style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: 18px">РАУНД 2/5</span>
+        <span style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: 18px; color: #ffe14d">0:18</span>
+      </div>
+      <div style="height: 14px; border-bottom: 3px solid #111; background: #fff"><div style="width: 60%; height: 100%; background: #3d5afe"></div></div>
+      <div style="flex: 1; padding: 18px 22px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box">
+        <div style="display: flex; align-items: center; gap: 14px">
+          <svg width="54" height="54" viewBox="0 0 100 100" aria-hidden="true"><rect x="4" y="4" width="92" height="92" fill="#3d5afe" stroke="#111" stroke-width="6"/><rect x="26" y="38" width="14" height="14" fill="#111"/><rect x="60" y="38" width="14" height="14" fill="#111"/><path d="M32 68h36v8H32z" fill="#111"/></svg>
+          <div style="display: flex; flex-direction: column">
+            <span style="font-size: 14px; font-weight: 700; color: #444">Истории игрока</span>
+            <span style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: 24px; line-height: 1.1">МАША</span>
+          </div>
+        </div>
+        <span style="font-weight: 900; font-size: 18px">Что из этого правда?</span>
+        <sc-for list="{{stories}}" as="s" hint-placeholder-count="2">
+          <button onClick="{{s.pick}}" style="{{s.style}}">
+            <span style="{{s.badge}}">{{s.letter}}</span>
+            <span style="flex: 1; text-align: left; font-size: 17px; font-weight: 700; line-height: 1.35">{{s.text}}</span>
+          </button>
+        </sc-for>
+        <div style="display: flex; align-items: center; gap: 10px; margin-top: auto">
+          <span style="font-weight: 900; font-size: 14px; letter-spacing: 0.1em">ГОЛОСУЮТ</span>
+          <sc-for list="{{voters}}" as="v" hint-placeholder-count="3">
+            <svg width="38" height="38" viewBox="0 0 100 100" role="img" aria-label="{{v.name}}"><rect x="5" y="5" width="90" height="90" fill="{{v.color}}" stroke="#111" stroke-width="10"/><rect x="28" y="38" width="13" height="13" fill="#111"/><rect x="59" y="38" width="13" height="13" fill="#111"/><path d="M33 66h34v9H33z" fill="#111"/></svg>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; justify-content: center; gap: 30px; font-size: 13px; font-weight: 900; letter-spacing: 0.1em">
+    <a href="#">КАК ИГРАТЬ</a><a href="#">ПРАВИЛА</a><a href="#">КОНТАКТЫ</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { picked: 'a' }; }
+  renderVals() {
+    const base = 'display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; color: #111; border: 3px solid #111; ';
+    const list = [
+      { id: 'a', letter: 'А', text: 'Я однажды выиграла конкурс по поеданию пельменей' },
+      { id: 'b', letter: 'Б', text: 'Я ни разу в жизни не была на море' },
+    ];
+    return {
+      stories: list.map((s) => {
+        const on = this.state.picked === s.id;
+        return {
+          ...s,
+          pick: () => this.setState({ picked: s.id }),
+          style: base + (on ? 'background: #ffe14d; box-shadow: 6px 6px 0 #111; transform: translate(-3px, -3px)' : 'background: #fff; box-shadow: none'),
+          badge: 'width: 40px; height: 40px; flex-shrink: 0; border: 3px solid #111; display: flex; align-items: center; justify-content: center; font-family: Unbounded, sans-serif; font-weight: 900; font-size: 17px; ' + (on ? 'background: #111; color: #ffe14d' : 'background: #fff; color: #111'),
+        };
+      }),
+      voters: [
+        { name: 'Оля', color: '#ff4fa0' },
+        { name: 'Дима', color: '#00d17a' },
+        { name: 'Костя', color: '#ffe14d' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>
